@@ -99,13 +99,18 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def squared_corr(y_true, y_pred) -> float:
+def r2_score(y_true, y_pred) -> float:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
-    if len(y_true) == 0 or np.std(y_true) == 0.0 or np.std(y_pred) == 0.0:
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) == 0:
         return float("nan")
-    r = np.corrcoef(y_true, y_pred)[0, 1]
-    return float(r**2)
+    denom = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if denom == 0.0:
+        return float("nan")
+    return float(1.0 - np.sum((y_true - y_pred) ** 2) / denom)
 
 
 def nanmean(values) -> float:
@@ -165,7 +170,7 @@ def fold_metrics(fold: int, preds_df: pd.DataFrame, test_df: pd.DataFrame) -> di
     mae = compute_mae(preds_df)
     pred_values = preds_df[["pred_open", "pred_high", "pred_low", "pred_close"]].to_numpy(dtype=float)
     true_values = preds_df[["true_open", "true_high", "true_low", "true_close"]].to_numpy(dtype=float)
-    corr2 = [squared_corr(true_values[:, idx], pred_values[:, idx]) for idx in range(4)]
+    r2 = [r2_score(true_values[:, idx], pred_values[:, idx]) for idx in range(4)]
     err_avg = np.abs(
         pred_values - test_df[["open", "high", "low", "close"]].to_numpy(dtype=float)
     ).mean(axis=1) * PIP_FACTOR
@@ -180,12 +185,12 @@ def fold_metrics(fold: int, preds_df: pd.DataFrame, test_df: pd.DataFrame) -> di
         "mae_close_pips": float(mae["mae_close"] * PIP_FACTOR),
         "mae_avg_pips": float(mae["mae_avg"] * PIP_FACTOR),
         "mae_avg_hlc_pips": float((mae["mae_high"] + mae["mae_low"] + mae["mae_close"]) / 3.0 * PIP_FACTOR),
-        "corr2_open": float(corr2[0]),
-        "corr2_high": float(corr2[1]),
-        "corr2_low": float(corr2[2]),
-        "corr2_close": float(corr2[3]),
-        "corr2_avg_ohlc": nanmean(corr2),
-        "corr2_avg_hlc": nanmean(corr2[1:]),
+        "r2_open": float(r2[0]),
+        "r2_high": float(r2[1]),
+        "r2_low": float(r2[2]),
+        "r2_close": float(r2[3]),
+        "r2_avg_ohlc": nanmean(r2),
+        "r2_avg_hlc": nanmean(r2[1:]),
         "da_body_pct": directional_accuracy(preds_df),
         "atr6_mean_pips": float(np.nanmean(atr6)),
         "atr12_mean_pips": float(np.nanmean(atr12)),

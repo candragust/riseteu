@@ -223,3 +223,83 @@ scripts/status_tvt_v02.sh
 - 2026-04-30 15:47:00 | [METODOLOGI] Revised one-page methodology PPTX so each icon is a single editable PowerPoint shape output=bukuThesis/metodologi/gambar_metodologi_tvt_v02_1halaman_editable.pptx slides=1 shapes=71 pictures=0 connectors=8 single_object_icons=13
 - 2026-04-30 16:44:18 | [PPTX] Rebuilt image-only digital procurement deck as editable PowerPoint shapes output=riset lain create pptx/digital_procure_diagram_editable_shapes.pptx slides=7 shapes=763 pictures=0 connectors=75 generator=riset lain create pptx/generate_digital_procure_editable_shapes.py source=riset lain create pptx/digital_procure_diagram_convert.pptx
 - 2026-04-30 19:01:58 | [PPTX] Revised digital procurement editable deck icons to be more visually similar/prominent and grouped as single selectable icon objects output=riset lain create pptx/digital_procure_diagram_editable_shapes.pptx slides=7 top_level_shapes=539 icon_groups=54 pictures=0 connectors=29 font_audit=all_main_text_ge10pt_bold
+- 2026-05-22 18:07:07 | [START] TVT v02 HTML PDF conversion output=/home/hduser/jupyter/gust/RisetEU/bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02 args=--overwrite
+- 2026-05-22 18:07:07 | [START] TVT v02 HTML to PDF files=38 output=/home/hduser/jupyter/gust/RisetEU/bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02
+- 2026-05-22 18:07:07 | [PDF 1/38] START Arima/result/tvt_v02/d1_evaluation_last3/arima_residual_diagnostics_tvt_v02_last3.html
+- 2026-05-22 18:07:09 | [PDF 1/38] OK Arima/result/tvt_v02/d1_evaluation_last3/arima_residual_diagnostics_tvt_v02_last3.html pages=4 bytes=158023
+- 2026-05-22 18:07:09 | [PDF 2/38] START Arima/result/tvt_v02/d1_evaluation_last3/index.html
+- 2026-05-22 18:07:10 | [PDF 2/38] OK Arima/result/tvt_v02/d1_evaluation_last3/index.html pages=7 bytes=399948
+- 2026-05-22 18:07:10 | [PDF 3/38] START Arima/result/tvt_v02/d1_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:12 | [PDF 3/38] OK Arima/result/tvt_v02/d1_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=142925
+- 2026-05-22 18:07:12 | [PDF 4/38] START Arima/result/tvt_v02/h4_evaluation_last3/arima_residual_diagnostics_tvt_v02_last3.html
+- 2026-05-22 18:07:13 | [PDF 4/38] OK Arima/result/tvt_v02/h4_evaluation_last3/arima_residual_diagnostics_tvt_v02_last3.html pages=4 bytes=159608
+- 2026-05-22 18:07:13 | [PDF 5/38] START Arima/result/tvt_v02/h4_evaluation_last3/index.html
+- 2026-05-22 18:07:14 | [PDF 5/38] OK Arima/result/tvt_v02/h4_evaluation_last3/index.html pages=7 bytes=1321749
+- 2026-05-22 18:07:14 | [PDF 6/38] START Arima/result/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:16 | [PDF 6/38] OK Arima/result/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=240772
+- 2026-05-22 18:07:16 | [PDF 7/38] START FLF_BILSTM/results/tvt_v02/bilstm_pipeline_h4_tuning_last6/eurusd_bilstm_pipeline_tvt_summary.html
+- 2026-05-22 18:07:17 | [PDF 7/38] OK FLF_BILSTM/results/tvt_v02/bilstm_pipeline_h4_tuning_last6/eurusd_bilstm_pipeline_tvt_summary.html pages=3 bytes=203959
+- 2026-05-22 18:07:17 | [PDF 8/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/bilstm_pipeline_d1_tuning_last6/eurusd_bilstm_d1_pipeline_tvt_v02_summary.html
+- 2026-05-22 18:07:18 | [PDF 8/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/bilstm_pipeline_d1_tuning_last6/eurusd_bilstm_d1_pipeline_tvt_v02_summary.html pages=4 bytes=274859
+- 2026-05-22 18:07:18 | [PDF 9/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:19 | [PDF 9/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_bilstm_last3.html pages=1 bytes=35586
+- 2026-05-22 18:07:19 | [PDF 10/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_gradient_d1_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:20 | [PDF 10/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_gradient_d1_tvt_v02_bilstm_last3.html pages=1 bytes=32248
+- 2026-05-22 18:07:20 | [PDF 11/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:22 | [PDF 11/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=137101
+- 2026-05-22 18:07:22 | [PDF 12/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_bilstm_last3_all.html
+- 2026-05-22 18:07:23 | [PDF 12/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_bilstm_last3_all.html pages=3 bytes=192931
+- 2026-05-22 18:07:23 | [PDF 13/38] START FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/validation_report_d1_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:24 | [PDF 13/38] OK FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/validation_report_d1_tvt_v02_bilstm_last3.html pages=1 bytes=71448
+- 2026-05-22 18:07:24 | [PDF 14/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/loss_gradient_h4_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:25 | [PDF 14/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/loss_gradient_h4_tvt_v02_bilstm_last3.html pages=1 bytes=33213
+- 2026-05-22 18:07:25 | [PDF 15/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:27 | [PDF 15/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_bilstm_last3.html pages=1 bytes=36153
+- 2026-05-22 18:07:27 | [PDF 16/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold19_full.html
+- 2026-05-22 18:07:28 | [PDF 16/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold19_full.html pages=3 bytes=117910
+- 2026-05-22 18:07:28 | [PDF 17/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold20_full.html
+- 2026-05-22 18:07:29 | [PDF 17/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold20_full.html pages=3 bytes=114805
+- 2026-05-22 18:07:29 | [PDF 18/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold21_full.html
+- 2026-05-22 18:07:31 | [PDF 18/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold21_full.html pages=3 bytes=117436
+- 2026-05-22 18:07:31 | [PDF 19/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:33 | [PDF 19/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=236460
+- 2026-05-22 18:07:33 | [PDF 20/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_bilstm_last3_all.html
+- 2026-05-22 18:07:34 | [PDF 20/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_bilstm_last3_all.html pages=3 bytes=842229
+- 2026-05-22 18:07:34 | [PDF 21/38] START FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/validation_report_h4_tvt_v02_bilstm_last3.html
+- 2026-05-22 18:07:35 | [PDF 21/38] OK FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/validation_report_h4_tvt_v02_bilstm_last3.html pages=1 bytes=71669
+- 2026-05-22 18:07:35 | [PDF 22/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:36 | [PDF 22/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_lstm_last3.html pages=1 bytes=36180
+- 2026-05-22 18:07:36 | [PDF 23/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_gradient_d1_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:38 | [PDF 23/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_gradient_d1_tvt_v02_lstm_last3.html pages=1 bytes=33764
+- 2026-05-22 18:07:38 | [PDF 24/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:39 | [PDF 24/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=137472
+- 2026-05-22 18:07:39 | [PDF 25/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_lstm_last3_all.html
+- 2026-05-22 18:07:41 | [PDF 25/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_lstm_last3_all.html pages=3 bytes=192558
+- 2026-05-22 18:07:41 | [PDF 26/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/validation_report_d1_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:41 | [PDF 26/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/validation_report_d1_tvt_v02_lstm_last3.html pages=1 bytes=71469
+- 2026-05-22 18:07:41 | [PDF 27/38] START FLF_LSTM/results/tvt_v02/d1_ohlc/lstm_pipeline_d1_tuning_last6/eurusd_lstm_d1_pipeline_tvt_v02_summary.html
+- 2026-05-22 18:07:42 | [PDF 27/38] OK FLF_LSTM/results/tvt_v02/d1_ohlc/lstm_pipeline_d1_tuning_last6/eurusd_lstm_d1_pipeline_tvt_v02_summary.html pages=4 bytes=289800
+- 2026-05-22 18:07:42 | [PDF 28/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/loss_gradient_h4_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:46 | [PDF 28/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/loss_gradient_h4_tvt_v02_lstm_last3.html pages=1 bytes=33417
+- 2026-05-22 18:07:46 | [PDF 29/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:47 | [PDF 29/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_lstm_last3.html pages=1 bytes=35770
+- 2026-05-22 18:07:47 | [PDF 30/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold19_full.html
+- 2026-05-22 18:07:48 | [PDF 30/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold19_full.html pages=3 bytes=117681
+- 2026-05-22 18:07:48 | [PDF 31/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold20_full.html
+- 2026-05-22 18:07:49 | [PDF 31/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold20_full.html pages=3 bytes=114748
+- 2026-05-22 18:07:49 | [PDF 32/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold21_full.html
+- 2026-05-22 18:07:51 | [PDF 32/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold21_full.html pages=3 bytes=117985
+- 2026-05-22 18:07:51 | [PDF 33/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html
+- 2026-05-22 18:07:53 | [PDF 33/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.html pages=4 bytes=236127
+- 2026-05-22 18:07:53 | [PDF 34/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_lstm_last3_all.html
+- 2026-05-22 18:07:54 | [PDF 34/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_lstm_last3_all.html pages=3 bytes=841903
+- 2026-05-22 18:07:54 | [PDF 35/38] START FLF_LSTM/results/tvt_v02/h4_evaluation_last3/validation_report_h4_tvt_v02_lstm_last3.html
+- 2026-05-22 18:07:55 | [PDF 35/38] OK FLF_LSTM/results/tvt_v02/h4_evaluation_last3/validation_report_h4_tvt_v02_lstm_last3.html pages=1 bytes=71619
+- 2026-05-22 18:07:55 | [PDF 36/38] START FLF_LSTM/results/tvt_v02/lstm_pipeline_h4_tuning_last6/eurusd_lstm_pipeline_tvt_summary.html
+- 2026-05-22 18:07:55 | [PDF 36/38] OK FLF_LSTM/results/tvt_v02/lstm_pipeline_h4_tuning_last6/eurusd_lstm_pipeline_tvt_summary.html pages=3 bytes=186886
+- 2026-05-22 18:07:55 | [PDF 37/38] START comparison/tvt_v02/d1/comparison_models_d1_tvt_v02_last3_v01.html
+- 2026-05-22 18:07:57 | [PDF 37/38] OK comparison/tvt_v02/d1/comparison_models_d1_tvt_v02_last3_v01.html pages=7 bytes=328945
+- 2026-05-22 18:07:57 | [PDF 38/38] START comparison/tvt_v02/h4/comparison_models_h4_tvt_v02_last3_v01.html
+- 2026-05-22 18:07:59 | [PDF 38/38] OK comparison/tvt_v02/h4/comparison_models_h4_tvt_v02_last3_v01.html pages=7 bytes=305718
+- 2026-05-22 18:07:59 | [DONE] TVT v02 HTML to PDF ok_or_skipped=38 failed=0 manifest=/home/hduser/jupyter/gust/RisetEU/bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02/pdf_manifest.csv
+- 2026-05-22 18:07:59 | [DONE] TVT v02 HTML PDF conversion output=/home/hduser/jupyter/gust/RisetEU/bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02

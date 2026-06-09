@@ -192,14 +192,14 @@ Root: `comparison/tvt_v02`
 
 Ringkasan metrik evaluasi fold 19-21:
 
-| Timeframe | Model | Mean MAE avg pips | Mean corr2 avg OHLC | Mean DA body % | Best fold | Total samples |
+| Timeframe | Model | Mean MAE avg pips | Mean R^2 avg OHLC | Mean DA body % | Best fold | Total samples |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| H4 | FLF-LSTM | 10.5792 | 0.9325 | 49.9979 | 21 | 396 |
-| H4 | FLF-BiLSTM | 11.3987 | 0.9160 | 52.2089 | 21 | 396 |
-| H4 | ARIMA | 14.1898 | 0.8798 | 50.2494 | 21 | 396 |
-| D1 | FLF-BiLSTM | 26.2271 | 0.6929 | 51.6563 | 20 | 66 |
-| D1 | FLF-LSTM | 32.3139 | 0.6209 | 51.6563 | 20 | 66 |
-| D1 | ARIMA | 37.6320 | 0.4762 | 40.6895 | 20 | 66 |
+| H4 | FLF-LSTM | 10.5792 | 0.9264 | 49.9979 | 21 | 396 |
+| H4 | FLF-BiLSTM | 11.3987 | 0.9129 | 52.2089 | 21 | 396 |
+| H4 | ARIMA | 14.1898 | 0.8733 | 50.2494 | 21 | 396 |
+| D1 | FLF-BiLSTM | 26.2271 | 0.5813 | 51.6563 | 20 | 66 |
+| D1 | FLF-LSTM | 32.3139 | 0.4797 | 51.6563 | 20 | 66 |
+| D1 | ARIMA | 37.6320 | 0.1624 | 40.6895 | 20 | 66 |
 
 ## File Report HTML yang Cocok untuk Tampilan
 

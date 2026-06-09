@@ -68,13 +68,18 @@ def parse_args():
     return parser.parse_args()
 
 
-def squared_corr(y_true, y_pred):
+def r2_score(y_true, y_pred):
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
-    if len(y_true) == 0 or np.std(y_true) == 0.0 or np.std(y_pred) == 0.0:
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) == 0:
         return float("nan")
-    r = np.corrcoef(y_true, y_pred)[0, 1]
-    return float(r**2)
+    denom = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if denom == 0.0:
+        return float("nan")
+    return float(1.0 - np.sum((y_true - y_pred) ** 2) / denom)
 
 
 def directional_accuracy(true_open, true_close, pred_open, pred_close):
@@ -152,7 +157,7 @@ def compute_fold_metrics(base_dir: Path, folds, model_name: str):
         true_values = df[["true_open", "true_high", "true_low", "true_close"]].to_numpy(dtype=float)
         diffs = np.abs(pred_values - true_values) * PIP_FACTOR
         avg = diffs.mean(axis=0)
-        corr2 = [squared_corr(true_values[:, i], pred_values[:, i]) for i in range(4)]
+        r2 = [r2_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
         da_body_pct = directional_accuracy(
             df["true_open"], df["true_close"], df["pred_open"], df["pred_close"]
         )
@@ -168,12 +173,12 @@ def compute_fold_metrics(base_dir: Path, folds, model_name: str):
             "mae_close_pips": float(avg[3]),
             "mae_avg_pips": float(avg.mean()),
             "mae_avg_hlc_pips": float((avg[1] + avg[2] + avg[3]) / 3.0),
-            "corr2_open": float(corr2[0]),
-            "corr2_high": float(corr2[1]),
-            "corr2_low": float(corr2[2]),
-            "corr2_close": float(corr2[3]),
-            "corr2_avg_ohlc": nanmean(corr2),
-            "corr2_avg_hlc": nanmean(corr2[1:]),
+            "r2_open": float(r2[0]),
+            "r2_high": float(r2[1]),
+            "r2_low": float(r2[2]),
+            "r2_close": float(r2[3]),
+            "r2_avg_ohlc": nanmean(r2),
+            "r2_avg_hlc": nanmean(r2[1:]),
             "da_body_pct": float(da_body_pct),
             "true_bull": int((true_dir > 0).sum()),
             "true_bear": int((true_dir < 0).sum()),
@@ -217,12 +222,12 @@ def summarize_metrics(df: pd.DataFrame):
         "mean_mae_avg_pips": float(df["mae_avg_pips"].mean()),
         "median_mae_avg_pips": float(df["mae_avg_pips"].median()),
         "mean_mae_avg_hlc_pips": float(df["mae_avg_hlc_pips"].mean()),
-        "mean_corr2_open": float(df["corr2_open"].mean()),
-        "mean_corr2_high": float(df["corr2_high"].mean()),
-        "mean_corr2_low": float(df["corr2_low"].mean()),
-        "mean_corr2_close": float(df["corr2_close"].mean()),
-        "mean_corr2_avg_ohlc": float(df["corr2_avg_ohlc"].mean()),
-        "mean_corr2_avg_hlc": float(df["corr2_avg_hlc"].mean()),
+        "mean_r2_open": float(df["r2_open"].mean()),
+        "mean_r2_high": float(df["r2_high"].mean()),
+        "mean_r2_low": float(df["r2_low"].mean()),
+        "mean_r2_close": float(df["r2_close"].mean()),
+        "mean_r2_avg_ohlc": float(df["r2_avg_ohlc"].mean()),
+        "mean_r2_avg_hlc": float(df["r2_avg_hlc"].mean()),
         "mean_da_body_pct": float(df["da_body_pct"].mean()),
         "best_fold": int(best_row["fold"]),
         "best_fold_mae_avg_pips": float(best_row["mae_avg_pips"]),
@@ -300,8 +305,8 @@ def build_model_summary_df(arima_summary, lstm_summary, bilstm_summary):
             "model": "ARIMA",
             "mean_mae_avg_pips": arima_summary["mean_mae_avg_pips"],
             "mean_mae_avg_hlc_pips": arima_summary["mean_mae_avg_hlc_pips"],
-            "mean_corr2_avg_ohlc": arima_summary["mean_corr2_avg_ohlc"],
-            "mean_corr2_avg_hlc": arima_summary["mean_corr2_avg_hlc"],
+            "mean_r2_avg_ohlc": arima_summary["mean_r2_avg_ohlc"],
+            "mean_r2_avg_hlc": arima_summary["mean_r2_avg_hlc"],
             "mean_da_body_pct": arima_summary["mean_da_body_pct"],
             "best_fold": arima_summary["best_fold"],
             "best_fold_mae_avg_pips": arima_summary["best_fold_mae_avg_pips"],
@@ -311,8 +316,8 @@ def build_model_summary_df(arima_summary, lstm_summary, bilstm_summary):
             "model": "FLF-LSTM",
             "mean_mae_avg_pips": lstm_summary["mean_mae_avg_pips"],
             "mean_mae_avg_hlc_pips": lstm_summary["mean_mae_avg_hlc_pips"],
-            "mean_corr2_avg_ohlc": lstm_summary["mean_corr2_avg_ohlc"],
-            "mean_corr2_avg_hlc": lstm_summary["mean_corr2_avg_hlc"],
+            "mean_r2_avg_ohlc": lstm_summary["mean_r2_avg_ohlc"],
+            "mean_r2_avg_hlc": lstm_summary["mean_r2_avg_hlc"],
             "mean_da_body_pct": lstm_summary["mean_da_body_pct"],
             "best_fold": lstm_summary["best_fold"],
             "best_fold_mae_avg_pips": lstm_summary["best_fold_mae_avg_pips"],
@@ -322,8 +327,8 @@ def build_model_summary_df(arima_summary, lstm_summary, bilstm_summary):
             "model": "FLF-BiLSTM",
             "mean_mae_avg_pips": bilstm_summary["mean_mae_avg_pips"],
             "mean_mae_avg_hlc_pips": bilstm_summary["mean_mae_avg_hlc_pips"],
-            "mean_corr2_avg_ohlc": bilstm_summary["mean_corr2_avg_ohlc"],
-            "mean_corr2_avg_hlc": bilstm_summary["mean_corr2_avg_hlc"],
+            "mean_r2_avg_ohlc": bilstm_summary["mean_r2_avg_ohlc"],
+            "mean_r2_avg_hlc": bilstm_summary["mean_r2_avg_hlc"],
             "mean_da_body_pct": bilstm_summary["mean_da_body_pct"],
             "best_fold": bilstm_summary["best_fold"],
             "best_fold_mae_avg_pips": bilstm_summary["best_fold_mae_avg_pips"],
@@ -335,21 +340,21 @@ def build_model_summary_df(arima_summary, lstm_summary, bilstm_summary):
 
 def build_pairwise_df(arima_df, lstm_df, bilstm_df):
     merged = (
-        arima_df[["fold", "samples", "mae_avg_pips", "corr2_avg_hlc", "da_body_pct"]]
+        arima_df[["fold", "samples", "mae_avg_pips", "r2_avg_hlc", "da_body_pct"]]
         .rename(
             columns={
                 "samples": "samples_arima",
                 "mae_avg_pips": "arima_mae_avg_pips",
-                "corr2_avg_hlc": "arima_corr2_avg_hlc",
+                "r2_avg_hlc": "arima_r2_avg_hlc",
                 "da_body_pct": "arima_da_body_pct",
             }
         )
         .merge(
-            lstm_df[["fold", "samples", "mae_avg_pips", "corr2_avg_hlc", "da_body_pct"]].rename(
+            lstm_df[["fold", "samples", "mae_avg_pips", "r2_avg_hlc", "da_body_pct"]].rename(
                 columns={
                     "samples": "samples_lstm",
                     "mae_avg_pips": "lstm_mae_avg_pips",
-                    "corr2_avg_hlc": "lstm_corr2_avg_hlc",
+                    "r2_avg_hlc": "lstm_r2_avg_hlc",
                     "da_body_pct": "lstm_da_body_pct",
                 }
             ),
@@ -357,11 +362,11 @@ def build_pairwise_df(arima_df, lstm_df, bilstm_df):
             how="inner",
         )
         .merge(
-            bilstm_df[["fold", "samples", "mae_avg_pips", "corr2_avg_hlc", "da_body_pct"]].rename(
+            bilstm_df[["fold", "samples", "mae_avg_pips", "r2_avg_hlc", "da_body_pct"]].rename(
                 columns={
                     "samples": "samples_bilstm",
                     "mae_avg_pips": "bilstm_mae_avg_pips",
-                    "corr2_avg_hlc": "bilstm_corr2_avg_hlc",
+                    "r2_avg_hlc": "bilstm_r2_avg_hlc",
                     "da_body_pct": "bilstm_da_body_pct",
                 }
             ),
@@ -383,10 +388,10 @@ def build_pairwise_df(arima_df, lstm_df, bilstm_df):
         labels=labels,
         higher_is_better=False,
     )
-    merged["winner_corr2"] = merged.apply(
+    merged["winner_r2"] = merged.apply(
         tied_winner,
         axis=1,
-        columns=["arima_corr2_avg_hlc", "lstm_corr2_avg_hlc", "bilstm_corr2_avg_hlc"],
+        columns=["arima_r2_avg_hlc", "lstm_r2_avg_hlc", "bilstm_r2_avg_hlc"],
         labels=labels,
         higher_is_better=True,
     )
@@ -560,36 +565,36 @@ def main():
         y_dtick=0.5,
     )
 
-    corr2_component_fig = bar_group_chart(
+    r2_component_fig = bar_group_chart(
         ["Open", "High", "Low", "Close", "AVG OHLC", "AVG HLC"],
         {
             "ARIMA": [
-                arima_summary["mean_corr2_open"],
-                arima_summary["mean_corr2_high"],
-                arima_summary["mean_corr2_low"],
-                arima_summary["mean_corr2_close"],
-                arima_summary["mean_corr2_avg_ohlc"],
-                arima_summary["mean_corr2_avg_hlc"],
+                arima_summary["mean_r2_open"],
+                arima_summary["mean_r2_high"],
+                arima_summary["mean_r2_low"],
+                arima_summary["mean_r2_close"],
+                arima_summary["mean_r2_avg_ohlc"],
+                arima_summary["mean_r2_avg_hlc"],
             ],
             "FLF-LSTM": [
-                lstm_summary["mean_corr2_open"],
-                lstm_summary["mean_corr2_high"],
-                lstm_summary["mean_corr2_low"],
-                lstm_summary["mean_corr2_close"],
-                lstm_summary["mean_corr2_avg_ohlc"],
-                lstm_summary["mean_corr2_avg_hlc"],
+                lstm_summary["mean_r2_open"],
+                lstm_summary["mean_r2_high"],
+                lstm_summary["mean_r2_low"],
+                lstm_summary["mean_r2_close"],
+                lstm_summary["mean_r2_avg_ohlc"],
+                lstm_summary["mean_r2_avg_hlc"],
             ],
             "FLF-BiLSTM": [
-                bilstm_summary["mean_corr2_open"],
-                bilstm_summary["mean_corr2_high"],
-                bilstm_summary["mean_corr2_low"],
-                bilstm_summary["mean_corr2_close"],
-                bilstm_summary["mean_corr2_avg_ohlc"],
-                bilstm_summary["mean_corr2_avg_hlc"],
+                bilstm_summary["mean_r2_open"],
+                bilstm_summary["mean_r2_high"],
+                bilstm_summary["mean_r2_low"],
+                bilstm_summary["mean_r2_close"],
+                bilstm_summary["mean_r2_avg_ohlc"],
+                bilstm_summary["mean_r2_avg_hlc"],
             ],
         },
-        "Perbandingan Mean corr2 (Squared Correlation)",
-        "corr2",
+        "Perbandingan Mean R^2 (Coefficient of Determination)",
+        "R^2",
         colors,
     )
 
@@ -606,15 +611,15 @@ def main():
         y_dtick=0.5,
     )
 
-    corr2_fold_fig = line_compare_chart(
+    r2_fold_fig = line_compare_chart(
         folds,
         {
-            "ARIMA": pairwise_df["arima_corr2_avg_hlc"].tolist(),
-            "FLF-LSTM": pairwise_df["lstm_corr2_avg_hlc"].tolist(),
-            "FLF-BiLSTM": pairwise_df["bilstm_corr2_avg_hlc"].tolist(),
+            "ARIMA": pairwise_df["arima_r2_avg_hlc"].tolist(),
+            "FLF-LSTM": pairwise_df["lstm_r2_avg_hlc"].tolist(),
+            "FLF-BiLSTM": pairwise_df["bilstm_r2_avg_hlc"].tolist(),
         },
-        "corr2 AVG HLC per Fold",
-        "corr2 AVG HLC",
+        "R^2 AVG HLC per Fold",
+        "R^2 AVG HLC",
         colors,
     )
 
@@ -651,7 +656,7 @@ def main():
     )
 
     mae_winner = model_df.loc[model_df["mean_mae_avg_pips"].idxmin(), "model"]
-    corr_winner = model_df.loc[model_df["mean_corr2_avg_hlc"].idxmax(), "model"]
+    corr_winner = model_df.loc[model_df["mean_r2_avg_hlc"].idxmax(), "model"]
     da_winner = model_df.loc[model_df["mean_da_body_pct"].idxmax(), "model"]
 
     arima_meta = load_arima_meta(arima_cfg_path, arima_dir, args.folds)
@@ -677,7 +682,7 @@ def main():
     da_gap_bilstm_vs_lstm = bilstm_summary["mean_da_body_pct"] - lstm_summary["mean_da_body_pct"]
     da_gap_bilstm_vs_arima = bilstm_summary["mean_da_body_pct"] - arima_summary["mean_da_body_pct"]
     winner_mae_counts = pairwise_df["winner_mae"].value_counts().to_dict()
-    winner_corr2_counts = pairwise_df["winner_corr2"].value_counts().to_dict()
+    winner_r2_counts = pairwise_df["winner_r2"].value_counts().to_dict()
     winner_da_counts = pairwise_df["winner_da"].value_counts().to_dict()
     atr_best = atr_relation_df.loc[atr_relation_df["mae_avg_pct_atr12"].idxmin()]
     atr_worst = atr_relation_df.loc[atr_relation_df["mae_avg_pct_atr12"].idxmax()]
@@ -710,14 +715,14 @@ def main():
         return ", ".join(parts)
 
     mae_winners = mean_metric_winners("mean_mae_avg_pips", higher_is_better=False)
-    corr_winners = mean_metric_winners("mean_corr2_avg_hlc", higher_is_better=True)
+    corr_winners = mean_metric_winners("mean_r2_avg_hlc", higher_is_better=True)
     da_winners = mean_metric_winners("mean_da_body_pct", higher_is_better=True)
     mae_winner_label = model_list_text(mae_winners)
     corr_winner_label = model_list_text(corr_winners)
     da_winner_label = model_list_text(da_winners)
 
     mae_best = float(model_df["mean_mae_avg_pips"].min())
-    corr_best = float(model_df["mean_corr2_avg_hlc"].max())
+    corr_best = float(model_df["mean_r2_avg_hlc"].max())
     da_best = float(model_df["mean_da_body_pct"].max())
 
     primary_model = mae_winners[0]
@@ -742,10 +747,10 @@ def main():
         mae_component_winners.append(f"{label}: <strong>{winner}</strong>")
     corr_component_winners = []
     for label, key in [
-        ("Open", "mean_corr2_open"),
-        ("High", "mean_corr2_high"),
-        ("Low", "mean_corr2_low"),
-        ("Close", "mean_corr2_close"),
+        ("Open", "mean_r2_open"),
+        ("High", "mean_r2_high"),
+        ("Low", "mean_r2_low"),
+        ("Close", "mean_r2_close"),
     ]:
         winner = max(summary_by_model, key=lambda model: summary_by_model[model][key])
         corr_component_winners.append(f"{label}: <strong>{winner}</strong>")
@@ -753,11 +758,11 @@ def main():
     if set(mae_winners) == set(corr_winners):
         primary_finding = (
             f"<li><strong>{mae_winner_label}</strong> merupakan model terbaik pada dua metrik utama evaluasi, "
-            f"yaitu <strong>MAE AVG</strong> dan <strong>corr2 AVG HLC</strong>. Mean <strong>MAE AVG</strong> terbaik "
-            f"adalah <strong>{mae_best:.4f} pips</strong>, sedangkan mean <strong>corr2 AVG HLC</strong> terbaik "
+            f"yaitu <strong>MAE AVG</strong> dan <strong>R^2 AVG HLC</strong>. Mean <strong>MAE AVG</strong> terbaik "
+            f"adalah <strong>{mae_best:.4f} pips</strong>, sedangkan mean <strong>R^2 AVG HLC</strong> terbaik "
             f"adalah <strong>{corr_best:.4f}</strong>. Pemenang per fold untuk MAE: "
-            f"<strong>{winner_count_text(winner_mae_counts)}</strong>; pemenang per fold untuk corr2: "
-            f"<strong>{winner_count_text(winner_corr2_counts)}</strong>.</li>"
+            f"<strong>{winner_count_text(winner_mae_counts)}</strong>; pemenang per fold untuk R^2: "
+            f"<strong>{winner_count_text(winner_r2_counts)}</strong>.</li>"
         )
         final_finding = (
             f"<li>Secara keseluruhan, hasil <strong>{html.escape(args.profile_label)}</strong> mendukung pemilihan "
@@ -768,13 +773,13 @@ def main():
         primary_finding = (
             f"<li>Hasil evaluasi menunjukkan trade-off antar metrik utama: <strong>MAE AVG</strong> terbaik dicapai oleh "
             f"<strong>{mae_winner_label}</strong> dengan <strong>{mae_best:.4f} pips</strong>, sedangkan "
-            f"<strong>corr2 AVG HLC</strong> terbaik dicapai oleh <strong>{corr_winner_label}</strong> dengan "
+            f"<strong>R^2 AVG HLC</strong> terbaik dicapai oleh <strong>{corr_winner_label}</strong> dengan "
             f"<strong>{corr_best:.4f}</strong>. Karena MAE mengukur deviasi numerik langsung dalam pips, metrik ini "
             "tetap menjadi dasar utama pemeringkatan akurasi.</li>"
         )
         final_finding = (
             f"<li>Secara keseluruhan, hasil <strong>{html.escape(args.profile_label)}</strong> perlu dibaca sebagai "
-            "trade-off, bukan kemenangan tunggal mutlak. Pemilihan model utama mengikuti MAE, sedangkan corr2 dan "
+            "trade-off, bukan kemenangan tunggal mutlak. Pemilihan model utama mengikuti MAE, sedangkan R^2 dan "
             "Directional Accuracy dipakai untuk menjelaskan perilaku pendukung model.</li>"
         )
 
@@ -782,9 +787,9 @@ def main():
   <ul>
     {primary_finding}
     <li>Keunggulan <strong>{primary_model}</strong> pada <strong>MAE AVG</strong> bermakna secara praktis: {mae_gap_text}.</li>
-    <li>Pemenang per komponen menunjukkan distribusi kekuatan yang lebih rinci. Untuk <strong>MAE</strong>: {', '.join(mae_component_winners)}. Untuk <strong>corr2</strong>: {', '.join(corr_component_winners)}.</li>
-    <li><strong>Directional Accuracy</strong> tertinggi dicapai oleh <strong>{da_winner_label}</strong> dengan mean <strong>{da_best:.2f}%</strong>. Pemenang per fold untuk DA adalah <strong>{winner_count_text(winner_da_counts)}</strong>. Karena DA tidak selalu sejalan dengan MAE dan corr2, metrik ini lebih tepat diposisikan sebagai indikator pendukung arah body candle, bukan dasar utama penentuan model final.</li>
-    <li>Perbandingan ini menunjukkan bahwa <strong>MAE</strong> paling tepat digunakan untuk menilai akurasi level harga, <strong>corr2</strong> untuk membaca kesesuaian pola, dan <strong>Directional Accuracy</strong> untuk membaca kecenderungan arah body candle. Ketiganya saling melengkapi, tetapi tidak memiliki bobot interpretasi yang sama.</li>
+    <li>Pemenang per komponen menunjukkan distribusi kekuatan yang lebih rinci. Untuk <strong>MAE</strong>: {', '.join(mae_component_winners)}. Untuk <strong>R^2</strong>: {', '.join(corr_component_winners)}.</li>
+    <li><strong>Directional Accuracy</strong> tertinggi dicapai oleh <strong>{da_winner_label}</strong> dengan mean <strong>{da_best:.2f}%</strong>. Pemenang per fold untuk DA adalah <strong>{winner_count_text(winner_da_counts)}</strong>. Karena DA tidak selalu sejalan dengan MAE dan R^2, metrik ini lebih tepat diposisikan sebagai indikator pendukung arah body candle, bukan dasar utama penentuan model final.</li>
+    <li>Perbandingan ini menunjukkan bahwa <strong>MAE</strong> paling tepat digunakan untuk menilai akurasi level harga, <strong>R^2</strong> untuk membaca kecocokan prediksi terhadap variasi aktual, dan <strong>Directional Accuracy</strong> untuk membaca kecenderungan arah body candle. Ketiganya saling melengkapi, tetapi tidak memiliki bobot interpretasi yang sama.</li>
     {final_finding}
   </ul>
 """
@@ -843,7 +848,7 @@ def main():
   <h2>Interpretasi Metrik</h2>
   <div class="meta">
     <p><strong>MAE</strong> diposisikan sebagai metrik utama karena langsung mengukur besarnya deviasi numerik prediksi terhadap harga aktual dalam satuan <strong>pips</strong>.</p>
-    <p><strong>corr2</strong> digunakan sebagai metrik pendukung untuk membaca tingkat kesesuaian pola antara prediksi dan data aktual, khususnya pada komponen <strong>High-Low-Close</strong>.</p>
+    <p><strong>R^2 / coefficient of determination</strong> digunakan sebagai metrik pendukung untuk membaca seberapa besar variasi data aktual yang dapat dijelaskan oleh prediksi, khususnya pada komponen <strong>High-Low-Close</strong>.</p>
     <p><strong>Directional Accuracy</strong> tetap dilaporkan karena memberikan informasi tambahan mengenai kecenderungan arah body candle, tetapi tidak cukup kuat untuk berdiri sendiri sebagai dasar pemilihan model akhir.</p>
   </div>
 
@@ -866,9 +871,9 @@ def main():
   <h2>Grafik Perbandingan</h2>
   <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
   <div class="chart-wrap">{to_html_fragment(mae_component_fig)}</div>
-  <div class="chart-wrap">{to_html_fragment(corr2_component_fig)}</div>
+  <div class="chart-wrap">{to_html_fragment(r2_component_fig)}</div>
   <div class="chart-wrap">{to_html_fragment(mae_fold_fig)}</div>
-  <div class="chart-wrap">{to_html_fragment(corr2_fold_fig)}</div>
+  <div class="chart-wrap">{to_html_fragment(r2_fold_fig)}</div>
   <div class="chart-wrap">{to_html_fragment(da_fold_fig)}</div>
 
   <h2>Perbandingan Antar Model per Fold</h2>
