@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches
+from docx.shared import Pt
+
+
+def strip_inline_markdown(text: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    text = re.sub(r"__([^_]+)__", r"\1", text)
+    text = re.sub(r"_([^_]+)_", r"\1", text)
+    return text.strip()
+
+
+def set_font(run, name: str = "Times New Roman", size: int = 12, bold: bool = False) -> None:
+    run.font.name = name
+    run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
+    run.font.size = Pt(size)
+    run.bold = bold
+
+
+def style_paragraph(paragraph, *, size: int = 12, bold: bool = False, center: bool = False) -> None:
+    paragraph.paragraph_format.line_spacing = 1.5
+    paragraph.paragraph_format.space_after = Pt(0)
+    paragraph.paragraph_format.space_before = Pt(0)
+    if center:
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for run in paragraph.runs:
+        set_font(run, size=size, bold=bold)
+
+
+def full_bold_markdown(text: str) -> tuple[str, bool]:
+    match = re.fullmatch(r"\*\*(.+)\*\*", text)
+    if not match:
+        return text, False
+    return match.group(1).strip(), True
+
+
+def add_heading(doc: Document, text: str, level: int) -> None:
+    p = doc.add_paragraph()
+    if level == 1:
+        p.style = "Title"
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    elif level == 2:
+        p.style = "Heading 1"
+    elif level == 3:
+        p.style = "Heading 2"
+    elif level == 4:
+        p.style = "Heading 3"
+    elif level >= 5:
+        p.style = "Heading 4"
+    run = p.add_run(strip_inline_markdown(text))
+    if level == 1:
+        size = 16
+    elif level == 2:
+        size = 14
+    elif level == 3:
+        size = 12
+    elif level == 4:
+        size = 12
+    else:
+        size = 12
+    set_font(run, size=size, bold=True)
+    p.paragraph_format.line_spacing = 1.5
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.space_before = Pt(0)
+
+
+def add_image(doc: Document, image_path: Path, caption: str | None = None) -> None:
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = p.add_run()
+    run.add_picture(str(image_path), width=Inches(6.2))
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.space_before = Pt(0)
+
+    if caption:
+        cp = doc.add_paragraph()
+        cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = cp.add_run(strip_inline_markdown(caption))
+        set_font(run, size=11, bold=False)
+        cp.paragraph_format.line_spacing = 1.5
+        cp.paragraph_format.space_after = Pt(0)
+        cp.paragraph_format.space_before = Pt(0)
+
+
+def set_table_borders(table) -> None:
+    tbl = table._tbl
+    tbl_pr = tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        elem = OxmlElement(f"w:{edge}")
+        elem.set(qn("w:val"), "single")
+        elem.set(qn("w:sz"), "8" if edge in {"top", "left", "bottom", "right"} else "6")
+        elem.set(qn("w:space"), "0")
+        elem.set(qn("w:color"), "auto")
+        borders.append(elem)
+    tbl_pr.append(borders)
+
+
+def add_table(doc: Document, rows: list[list[str]]) -> None:
+    if not rows:
+        return
+    col_count = max(len(r) for r in rows)
+    table = doc.add_table(rows=len(rows), cols=col_count)
+    table.style = "Table Grid"
+    set_table_borders(table)
+    for r_idx, row in enumerate(rows):
+        for c_idx in range(col_count):
+            text = strip_inline_markdown(row[c_idx]) if c_idx < len(row) else ""
+            cell = table.cell(r_idx, c_idx)
+            cell.text = text
+            for p in cell.paragraphs:
+                p.paragraph_format.line_spacing = 1.5
+                p.paragraph_format.space_after = Pt(0)
+                p.paragraph_format.space_before = Pt(0)
+                if r_idx == 0:
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                for run in p.runs:
+                    set_font(run, size=12, bold=(r_idx == 0))
+
+
+def build_doc(markdown_path: Path, output_path: Path) -> None:
+    text = markdown_path.read_text(encoding="utf-8")
+    doc = Document()
+
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    normal.font.size = Pt(12)
+
+    table_rows: list[list[str]] = []
+
+    def flush_table():
+        nonlocal table_rows
+        if table_rows:
+            add_table(doc, table_rows)
+            table_rows = []
+
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip()
+        stripped = line.strip()
+
+        if not stripped:
+            flush_table()
+            doc.add_paragraph("")
+            continue
+
+        heading_match = re.match(r"^(#{1,5})\s+(.+)$", stripped)
+        if heading_match:
+            flush_table()
+            level = len(heading_match.group(1))
+            add_heading(doc, heading_match.group(2), level)
+            continue
+
+        image_match = re.match(r"^!\[(.*)\]\((.+)\)$", stripped)
+        if image_match:
+            flush_table()
+            caption = image_match.group(1).strip()
+            raw_path = image_match.group(2).strip()
+            image_path = (markdown_path.parent / raw_path).resolve()
+            if image_path.exists():
+                add_image(doc, image_path, caption or None)
+            else:
+                p = doc.add_paragraph()
+                run = p.add_run(f"[Gambar tidak ditemukan: {raw_path}]")
+                set_font(run, size=11)
+                style_paragraph(p, size=11)
+            continue
+
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            is_separator = all(re.fullmatch(r"[: -]+", c or "-") for c in cells)
+            if not is_separator:
+                table_rows.append(cells)
+            continue
+
+        flush_table()
+        p = doc.add_paragraph()
+        paragraph_text, is_bold = full_bold_markdown(stripped)
+        run = p.add_run(strip_inline_markdown(paragraph_text))
+        set_font(run, size=12, bold=is_bold)
+        style_paragraph(p)
+
+    flush_table()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(output_path)
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print("Usage: build_chapter_docx.py <input.md> <output.docx>")
+        return 1
+    build_doc(Path(sys.argv[1]), Path(sys.argv[2]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
