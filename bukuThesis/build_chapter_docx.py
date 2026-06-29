@@ -50,15 +50,12 @@ def full_bold_markdown(text: str) -> tuple[str, bool]:
 def add_heading(doc: Document, text: str, level: int) -> None:
     p = doc.add_paragraph()
     if level == 1:
-        p.style = "Title"
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    elif level == 2:
         p.style = "Heading 1"
-    elif level == 3:
+    elif level == 2:
         p.style = "Heading 2"
-    elif level == 4:
+    elif level == 3:
         p.style = "Heading 3"
-    elif level >= 5:
+    elif level >= 4:
         p.style = "Heading 4"
     run = p.add_run(strip_inline_markdown(text))
     if level == 1:
@@ -132,7 +129,7 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
 
 
 def build_doc(markdown_path: Path, output_path: Path) -> None:
-    text = markdown_path.read_text(encoding="utf-8")
+    text = markdown_path.read_text(encoding="utf-8-sig")
     doc = Document()
 
     normal = doc.styles["Normal"]

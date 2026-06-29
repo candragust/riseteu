@@ -2,8 +2,8 @@ key,title,page,pdf,png
 h4_comparison_summary,Ringkasan perbandingan model H4 TVT v02,1,comparison/tvt_v02/h4/comparison_models_h4_tvt_v02_last3_v01.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_comparison_summary.png
 h4_lstm_loss,Kurva loss FLF-LSTM H4,1,FLF_LSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_lstm_last3.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_loss.png
 h4_bilstm_loss,Kurva loss FLF-BiLSTM H4,1,FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/loss_h4_tvt_v02_bilstm_last3.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_loss.png
-h4_lstm_ohlc,Actual vs predicted OHLC FLF-LSTM H4,1,FLF_LSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_lstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_ohlc.png
-h4_bilstm_ohlc,Actual vs predicted OHLC FLF-BiLSTM H4,1,FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_bilstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_ohlc.png
+h4_lstm_ohlc,Actual vs predicted OHLC FLF-LSTM H4,2,FLF_LSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_lstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_ohlc.png
+h4_bilstm_ohlc,Actual vs predicted OHLC FLF-BiLSTM H4,2,FLF_BILSTM/results/tvt_v02/h4_evaluation_last3/ohlc_dot_h4_tvt_v02_bilstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_ohlc.png
 h4_arima_report,Report visual ARIMA H4,1,Arima/result/tvt_v02/h4_evaluation_last3/index.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_report.png
 h4_lstm_mae_atr,MAE/ATR FLF-LSTM H4,1,FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_mae_atr.png
 h4_lstm_candle_overlay,Overlay candle true vs predicted FLF-LSTM H4,2,FLF_LSTM/results/tvt_v02/h4_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_candle_overlay.png
@@ -18,8 +18,8 @@ h4_arima_residual,Diagnostik residual ARIMA H4,1,Arima/result/tvt_v02/h4_evaluat
 d1_comparison_summary,Ringkasan perbandingan model D1 TVT v02,1,comparison/tvt_v02/d1/comparison_models_d1_tvt_v02_last3_v01.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_comparison_summary.png
 d1_lstm_loss,Kurva loss FLF-LSTM D1,1,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_lstm_last3.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_loss.png
 d1_bilstm_loss,Kurva loss FLF-BiLSTM D1,1,FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/loss_d1_tvt_v02_bilstm_last3.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_loss.png
-d1_lstm_ohlc,Actual vs predicted OHLC FLF-LSTM D1,1,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_lstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_ohlc.png
-d1_bilstm_ohlc,Actual vs predicted OHLC FLF-BiLSTM D1,1,FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_bilstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_ohlc.png
+d1_lstm_ohlc,Actual vs predicted OHLC FLF-LSTM D1,2,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_lstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_ohlc.png
+d1_bilstm_ohlc,Actual vs predicted OHLC FLF-BiLSTM D1,2,FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/ohlc_dot_d1_tvt_v02_bilstm_last3_all.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_ohlc.png
 d1_arima_report,Report visual ARIMA D1,1,Arima/result/tvt_v02/d1_evaluation_last3/index.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_report.png
 d1_lstm_mae_atr,MAE/ATR FLF-LSTM D1,1,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_mae_atr.png
 d1_lstm_candle_overlay,Overlay candle true vs predicted FLF-LSTM D1,2,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_candle_overlay.png
@@ -31,3 +31,9 @@ d1_arima_mae_atr,MAE/ATR ARIMA D1,1,Arima/result/tvt_v02/d1_evaluation_last3/mae
 d1_arima_candle_overlay,Overlay candle true vs predicted ARIMA D1,2,Arima/result/tvt_v02/d1_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_candle_overlay.png
 d1_arima_error_avg_atr,Error AVG per candle vs ATR ARIMA D1,4,Arima/result/tvt_v02/d1_evaluation_last3/mae_atr_fold_allfull.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_error_avg_atr.png
 d1_arima_residual,Diagnostik residual ARIMA D1,1,Arima/result/tvt_v02/d1_evaluation_last3/arima_residual_diagnostics_tvt_v02_last3.pdf,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_residual.png
+h4_lstm_ohlc,Aktual vs prediksi OHLC FLF-LSTM H4,csv,FLF_LSTM/results/tvt_v02/h4_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_ohlc.png
+h4_bilstm_ohlc,Aktual vs prediksi OHLC FLF-BiLSTM H4,csv,FLF_BILSTM/results/tvt_v02/h4_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_ohlc.png
+h4_arima_ohlc_actual_pred,Aktual vs prediksi OHLC ARIMA H4,csv,Arima/result/tvt_v02/h4_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_ohlc_actual_pred.png
+d1_lstm_ohlc,Aktual vs prediksi OHLC FLF-LSTM D1,csv,FLF_LSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_ohlc.png
+d1_bilstm_ohlc,Aktual vs prediksi OHLC FLF-BiLSTM D1,csv,FLF_BILSTM/results/tvt_v02/d1_ohlc/d1_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_ohlc.png
+d1_arima_ohlc_actual_pred,Aktual vs prediksi OHLC ARIMA D1,csv,Arima/result/tvt_v02/d1_evaluation_last3,03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_ohlc_actual_pred.png

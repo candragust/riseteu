@@ -1,0 +1,43 @@
+﻿{
+    "python.defaultInterpreterPath":  "c:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "workbench.colorTheme":  "Dark Modern",
+    "python.analysis.typeCheckingMode":  "standard",
+    "workbench.editor.autoLockGroups":  {
+                                            "default":  true,
+                                            "imagePreview.previewEditor":  true,
+                                            "jsProfileVisualizer.cpuprofile.table":  true
+                                        },
+    "remote.SSH.remotePlatform":  {
+                                      "10.10.10.204":  "linux",
+                                      "172.16.0.16":  "linux",
+                                      "103.160.62.174":  "linux"
+                                  },
+    "remote.SSH.path":  "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+    "remote.SSH.connectTimeout":  60,
+    "remote.SSH.showLoginTerminal":  false,
+    "remote.SSH.useExecServer":  false,
+    "remote.SSH.enableDynamicForwarding":  false,
+    "remote.SSH.experimental.chat":  false,
+    "remote.SSH.experimental.enhancedSessionLogs": false,
+    "terminal.integrated.enablePersistentSessions": false,
+    "terminal.integrated.persistentSessionReviveProcess": "never",
+    "window.restoreWindows": "none",
+    "http.systemCertificatesNode":  true,
+    "claudeCode.preferredLocation":  "panel",
+    "php.validate.executablePath":  "",
+    "chat.tools.urls.autoApprove":  {
+                                        "https://code.visualstudio.com":  true,
+                                        "https://github.com/microsoft/vscode/wiki/*":  true,
+                                        "https://wokwi.com/projects/458854623485891585":  {
+                                                                                              "approveRequest":  false,
+                                                                                              "approveResponse":  true
+                                                                                          }
+                                    },
+    "chatgpt.followUpQueueMode":  "steer",
+    "Codegeex.Privacy":  true,
+    "Codegeex.GenerationPreference":  "automatic",
+    "Codegeex.SidebarUI.LanguagePreference":  "English",
+    "Codegeex.License":  "",
+    "workbench.sideBar.location":  "right",
+    "geminicodeassist.project":  "mineral-unity-6sdpj"
+}
