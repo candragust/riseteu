@@ -1,4 +1,4 @@
-<html><head><meta charset='UTF-8'><style>body{font-family:Arial, sans-serif; margin:20px;} .note{color:#555; max-width:980px;} table{border-collapse:collapse;} th,td{border:1px solid #ccc; padding:6px 10px; text-align:right;} th{background:#f5f5f5;}</style><title>EURUSD_H4_FLF-BiLSTM_Last3 - Validation Report (TVT v02)</title></head><body><h1>EURUSD_H4_FLF-BiLSTM_Last3 - Validation Report (TVT v02)</h1><p>Rata-rata MAE avg: <strong>11.40 pips</strong> | Median: <strong>11.85 pips</strong> | Mean R^2 avg HLC: <strong>0.8894</strong> | Mean Directional Accuracy body: <strong>52.21%</strong> | Fold terbaik: <strong>21</strong> (9.48 pips) | Fold terburuk: <strong>19</strong> (12.86 pips)</p><p class='note'>R^2 = coefficient of determination antara aktual dan prediksi. Directional Accuracy body = persentase kecocokan tanda close-open antara candle aktual dan prediksi.</p><p>Tail 30 fold terakhir (21): MAE avg <strong>7.97 pips</strong> | R^2 avg HLC <strong>0.7749</strong> | Directional Accuracy body <strong>53.33%</strong></p><h2>Ringkasan Metrik per Fold</h2><table border="1" class="dataframe">
+<html><head><meta charset='UTF-8'><style>body{font-family:Arial, sans-serif; margin:20px;} .note{color:#555; max-width:980px;} table{border-collapse:collapse;} th,td{border:1px solid #ccc; padding:6px 10px; text-align:right;} th{background:#f5f5f5;}</style><title>EURUSD FLF-BiLSTM H4 - Validation Report (TVT v02)</title></head><body><h1>EURUSD FLF-BiLSTM H4 - Validation Report (TVT v02)</h1><p>Rata-rata MAE avg: <strong>11.40 pips</strong> | Median: <strong>11.85 pips</strong> | Mean R^2_corr avg HLC: <strong>0.8931</strong> | Mean R^2_det avg HLC: <strong>0.8894</strong> | Mean Directional Accuracy body: <strong>52.21%</strong> | Fold MAE terendah: <strong>21</strong> (9.48 pips) | Fold MAE tertinggi: <strong>19</strong> (12.86 pips)</p><p class='note'>R^2_corr = corr(y, y_hat)^2. R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2). DA = kecocokan tanda close-open aktual dan prediksi.</p><p>Tail 30 fold terakhir (21): MAE avg <strong>7.97 pips</strong> | R^2_corr avg HLC <strong>0.7924</strong> | R^2_det avg HLC <strong>0.7749</strong> | Directional Accuracy body <strong>53.33%</strong></p><h2>Ringkasan Metrik per Fold</h2><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>fold</th>
@@ -22,10 +22,16 @@
       <th>mae_close_pips</th>
       <th>r2_avg_hlc</th>
       <th>r2_avg_ohlc</th>
+      <th>r2_det_avg_hlc</th>
+      <th>r2_det_avg_ohlc</th>
       <th>r2_open</th>
       <th>r2_high</th>
       <th>r2_low</th>
       <th>r2_close</th>
+      <th>r2_det_open</th>
+      <th>r2_det_high</th>
+      <th>r2_det_low</th>
+      <th>r2_det_close</th>
       <th>da_body_pct</th>
       <th>true_bull</th>
       <th>true_bear</th>
@@ -54,8 +60,14 @@
       <td>13.1838</td>
       <td>13.8620</td>
       <td>17.5818</td>
+      <td>0.9502</td>
+      <td>0.9608</td>
       <td>0.9468</td>
       <td>0.9581</td>
+      <td>0.9926</td>
+      <td>0.9566</td>
+      <td>0.9620</td>
+      <td>0.9319</td>
       <td>0.9918</td>
       <td>0.9524</td>
       <td>0.9596</td>
@@ -86,8 +98,14 @@
       <td>12.6922</td>
       <td>12.3691</td>
       <td>16.6081</td>
+      <td>0.8054</td>
+      <td>0.8462</td>
       <td>0.7999</td>
       <td>0.8417</td>
+      <td>0.9686</td>
+      <td>0.8131</td>
+      <td>0.8704</td>
+      <td>0.7327</td>
       <td>0.9670</td>
       <td>0.8098</td>
       <td>0.8672</td>
@@ -118,8 +136,14 @@
       <td>10.6917</td>
       <td>9.7591</td>
       <td>13.6690</td>
+      <td>0.9238</td>
+      <td>0.9410</td>
       <td>0.9214</td>
       <td>0.9390</td>
+      <td>0.9925</td>
+      <td>0.9356</td>
+      <td>0.9427</td>
+      <td>0.8932</td>
       <td>0.9918</td>
       <td>0.9351</td>
       <td>0.9396</td>

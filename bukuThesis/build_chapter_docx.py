@@ -6,11 +6,13 @@ import sys
 from pathlib import Path
 
 from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches
 from docx.shared import Pt
+from docx.shared import RGBColor
 
 
 def strip_inline_markdown(text: str) -> str:
@@ -18,8 +20,8 @@ def strip_inline_markdown(text: str) -> str:
     text = re.sub(r"`([^`]+)`", r"\1", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
     text = re.sub(r"\*([^*]+)\*", r"\1", text)
-    text = re.sub(r"__([^_]+)__", r"\1", text)
-    text = re.sub(r"_([^_]+)_", r"\1", text)
+    text = re.sub(r"(?<!\w)__([^_\n]+)__(?!\w)", r"\1", text)
+    text = re.sub(r"(?<!\w)_([^_\n]+)_(?!\w)", r"\1", text)
     return text.strip()
 
 
@@ -28,6 +30,7 @@ def set_font(run, name: str = "Times New Roman", size: int = 12, bold: bool = Fa
     run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
     run.font.size = Pt(size)
     run.bold = bold
+    run.font.color.rgb = RGBColor(0, 0, 0)
 
 
 def style_paragraph(paragraph, *, size: int = 12, bold: bool = False, center: bool = False) -> None:
@@ -36,8 +39,60 @@ def style_paragraph(paragraph, *, size: int = 12, bold: bool = False, center: bo
     paragraph.paragraph_format.space_before = Pt(0)
     if center:
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    else:
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     for run in paragraph.runs:
         set_font(run, size=size, bold=bold)
+
+
+def set_heading_styles(doc: Document) -> None:
+    for style_name in ("Heading 1", "Heading 2", "Heading 3", "Heading 4"):
+        style = doc.styles[style_name]
+        style.font.name = "Times New Roman"
+        style._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+        style.font.color.rgb = RGBColor(0, 0, 0)
+
+
+def add_page_number_field(paragraph, start_value: int) -> None:
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    paragraph.add_run()._r.append(begin)
+
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = "PAGE"
+    paragraph.add_run()._r.append(instr)
+
+    separate = OxmlElement("w:fldChar")
+    separate.set(qn("w:fldCharType"), "separate")
+    paragraph.add_run()._r.append(separate)
+
+    paragraph.add_run(str(start_value))
+
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    paragraph.add_run()._r.append(end)
+
+    for run in paragraph.runs:
+        set_font(run, size=12)
+
+
+def configure_page_numbering(doc: Document, start_value: int = 31) -> None:
+    section = doc.sections[0]
+    footer = section.footer
+    paragraph = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+    paragraph.clear()
+    add_page_number_field(paragraph, start_value)
+
+    sect_pr = section._sectPr
+    pg_num_type = sect_pr.find(qn("w:pgNumType"))
+    if pg_num_type is None:
+        pg_num_type = OxmlElement("w:pgNumType")
+        sect_pr.append(pg_num_type)
+    pg_num_type.set(qn("w:start"), str(start_value))
+    pg_num_type.set(qn("w:fmt"), "decimal")
 
 
 def full_bold_markdown(text: str) -> tuple[str, bool]:
@@ -69,6 +124,7 @@ def add_heading(doc: Document, text: str, level: int) -> None:
     else:
         size = 12
     set_font(run, size=size, bold=True)
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.line_spacing = 1.5
     p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.space_before = Pt(0)
@@ -112,6 +168,7 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
     col_count = max(len(r) for r in rows)
     table = doc.add_table(rows=len(rows), cols=col_count)
     table.style = "Table Grid"
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(table)
     for r_idx, row in enumerate(rows):
         for c_idx in range(col_count):
@@ -124,6 +181,8 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
                 p.paragraph_format.space_before = Pt(0)
                 if r_idx == 0:
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                else:
+                    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 for run in p.runs:
                     set_font(run, size=12, bold=(r_idx == 0))
 
@@ -136,6 +195,9 @@ def build_doc(markdown_path: Path, output_path: Path) -> None:
     normal.font.name = "Times New Roman"
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
     normal.font.size = Pt(12)
+    normal.font.color.rgb = RGBColor(0, 0, 0)
+    set_heading_styles(doc)
+    configure_page_numbering(doc, start_value=31)
 
     table_rows: list[list[str]] = []
 
@@ -188,7 +250,8 @@ def build_doc(markdown_path: Path, output_path: Path) -> None:
         paragraph_text, is_bold = full_bold_markdown(stripped)
         run = p.add_run(strip_inline_markdown(paragraph_text))
         set_font(run, size=12, bold=is_bold)
-        style_paragraph(p)
+        is_table_caption = is_bold
+        style_paragraph(p, bold=is_bold, center=is_table_caption)
 
     flush_table()
     output_path.parent.mkdir(parents=True, exist_ok=True)

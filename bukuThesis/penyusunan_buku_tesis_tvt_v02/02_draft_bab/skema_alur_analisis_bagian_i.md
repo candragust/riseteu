@@ -30,7 +30,7 @@ flowchart TD
 | Tahap | Fungsi Analisis | Pertanyaan yang Dijawab |
 | --- | --- | --- |
 | Ruang lingkup eksperimen | Menetapkan model, data, dan batas pembahasan | Eksperimen apa yang benar-benar dianalisis? |
-| Implementasi model | Menjelaskan jalur ARIMA, FLF-LSTM, dan FLF-BiLSTM | Bagaimana setiap model menghasilkan prediksi OHLC? |
+| Implementasi model | Menjelaskan pipeline ARIMA, FLF-LSTM, dan FLF-BiLSTM | Bagaimana setiap model menghasilkan prediksi OHLC? |
 | Protokol evaluasi | Menetapkan metrik utama dan analisis pendukung | Dengan ukuran apa model dibandingkan? |
 | Analisis H4 | Membaca hasil pada kerangka waktu intraday | Model mana yang paling kuat pada H4, dan mengapa? |
 | Analisis D1 | Membaca hasil pada kerangka waktu harian | Model mana yang paling kuat pada D1, dan mengapa? |

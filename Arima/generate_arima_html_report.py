@@ -62,12 +62,31 @@ def r2_score(y_true, y_pred):
     mask = np.isfinite(y_true) & np.isfinite(y_pred)
     y_true = y_true[mask]
     y_pred = y_pred[mask]
-    if len(y_true) == 0:
+    if len(y_true) < 2:
         return float("nan")
-    denom = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    y_true_centered = y_true - np.mean(y_true)
+    y_pred_centered = y_pred - np.mean(y_pred)
+    denom = float(np.sqrt(np.sum(y_true_centered ** 2) * np.sum(y_pred_centered ** 2)))
     if denom == 0.0:
         return float("nan")
-    return float(1.0 - np.sum((y_true - y_pred) ** 2) / denom)
+    corr = float(np.sum(y_true_centered * y_pred_centered) / denom)
+    corr = max(min(corr, 1.0), -1.0)
+    return float(corr ** 2)
+
+
+def r2_det_score(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
+        return float("nan")
+    ss_res = float(np.sum((y_true - y_pred) ** 2))
+    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if ss_tot == 0.0:
+        return float("nan")
+    return float(1.0 - ss_res / ss_tot)
 
 
 def nanmean(values) -> float:
@@ -92,6 +111,7 @@ def compute_prediction_metrics(preds_df: pd.DataFrame) -> dict[str, float | int]
     diffs = np.abs(pred_values - true_values) * PIP_FACTOR
     mae = diffs.mean(axis=0)
     r2 = [r2_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
+    r2_det = [r2_det_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
     true_dir = np.sign(preds_df["true_close"].to_numpy(dtype=float) - preds_df["true_open"].to_numpy(dtype=float))
     pred_dir = np.sign(preds_df["pred_close"].to_numpy(dtype=float) - preds_df["pred_open"].to_numpy(dtype=float))
     return {
@@ -108,6 +128,18 @@ def compute_prediction_metrics(preds_df: pd.DataFrame) -> dict[str, float | int]
         "r2_close": float(r2[3]),
         "r2_avg_ohlc": nanmean(r2),
         "r2_avg_hlc": nanmean(r2[1:]),
+        "r2_corr_open": float(r2[0]),
+        "r2_corr_high": float(r2[1]),
+        "r2_corr_low": float(r2[2]),
+        "r2_corr_close": float(r2[3]),
+        "r2_corr_avg_ohlc": nanmean(r2),
+        "r2_corr_avg_hlc": nanmean(r2[1:]),
+        "r2_det_open": float(r2_det[0]),
+        "r2_det_high": float(r2_det[1]),
+        "r2_det_low": float(r2_det[2]),
+        "r2_det_close": float(r2_det[3]),
+        "r2_det_avg_ohlc": nanmean(r2_det),
+        "r2_det_avg_hlc": nanmean(r2_det[1:]),
         "da_body_pct": directional_accuracy(
             preds_df["true_open"],
             preds_df["true_close"],
@@ -136,12 +168,18 @@ def build_metric_table(summary: dict, preds_df: pd.DataFrame | None = None) -> s
     if preds_df is not None:
         metrics = compute_prediction_metrics(preds_df)
         rows.extend([
-            ("R^2 Open", format_float(metrics["r2_open"])),
-            ("R^2 High", format_float(metrics["r2_high"])),
-            ("R^2 Low", format_float(metrics["r2_low"])),
-            ("R^2 Close", format_float(metrics["r2_close"])),
-            ("R^2 Avg OHLC", format_float(metrics["r2_avg_ohlc"])),
-            ("R^2 Avg HLC", format_float(metrics["r2_avg_hlc"])),
+            ("R^2_corr Open", format_float(metrics["r2_open"])),
+            ("R^2_corr High", format_float(metrics["r2_high"])),
+            ("R^2_corr Low", format_float(metrics["r2_low"])),
+            ("R^2_corr Close", format_float(metrics["r2_close"])),
+            ("R^2_corr Avg OHLC", format_float(metrics["r2_avg_ohlc"])),
+            ("R^2_corr Avg HLC", format_float(metrics["r2_avg_hlc"])),
+            ("R^2_det Open", format_float(metrics["r2_det_open"])),
+            ("R^2_det High", format_float(metrics["r2_det_high"])),
+            ("R^2_det Low", format_float(metrics["r2_det_low"])),
+            ("R^2_det Close", format_float(metrics["r2_det_close"])),
+            ("R^2_det Avg OHLC", format_float(metrics["r2_det_avg_ohlc"])),
+            ("R^2_det Avg HLC", format_float(metrics["r2_det_avg_hlc"])),
             ("Directional Accuracy body (%)", format_float(metrics["da_body_pct"])),
         ])
     body = "".join(
@@ -558,7 +596,7 @@ def build_run_section(result_dir: Path, summary_path: Path, tail: int) -> str:
         atr_df = load_atr_slice(data_path, preds_df)
         body.extend([
             "<h3>Charts</h3>",
-            "<p class='metric-note'>R^2 = coefficient of determination. Directional Accuracy body = kecocokan tanda close-open antara candle aktual dan prediksi.</p>",
+            "<p class='metric-note'>R^2_corr = corr(y, y_hat)^2. R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2). DA = kecocokan tanda close-open aktual dan prediksi.</p>",
             svg_candle_chart(preds_df, "Candlestick True vs Predicted OHLC"),
             svg_error_atr_chart(preds_df, atr_df),
         ])
@@ -596,6 +634,8 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
                         "mae_avg_hlc_pips": metrics["mae_avg_hlc_pips"],
                         "r2_avg_hlc": metrics["r2_avg_hlc"],
                         "r2_avg_ohlc": metrics["r2_avg_ohlc"],
+                        "r2_det_avg_hlc": metrics["r2_det_avg_hlc"],
+                        "r2_det_avg_ohlc": metrics["r2_det_avg_ohlc"],
                         "da_body_pct": metrics["da_body_pct"],
                     }
                 )
@@ -625,6 +665,8 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
             "mae_avg_hlc_pips",
             "r2_avg_hlc",
             "r2_avg_ohlc",
+            "r2_det_avg_hlc",
+            "r2_det_avg_ohlc",
             "da_body_pct",
         ]
         metric_cols = [col for col in metric_cols if col in merged.columns]
@@ -636,8 +678,12 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
             f"<div class='summary-pill'>Folds: {len(merged)}</div>"
             f"<div class='summary-pill'>Mean MAE Avg: {format_float(merged['mae_avg_pips'].mean())} pips</div>"
             + (
-                f"<div class='summary-pill'>Mean R^2 Avg HLC: {format_float(merged['r2_avg_hlc'].mean())}</div>"
+                f"<div class='summary-pill'>Mean R^2_corr Avg HLC: {format_float(merged['r2_avg_hlc'].mean())}</div>"
                 if "r2_avg_hlc" in merged.columns else ""
+            )
+            + (
+                f"<div class='summary-pill'>Mean R^2_det Avg HLC: {format_float(merged['r2_det_avg_hlc'].mean())}</div>"
+                if "r2_det_avg_hlc" in merged.columns else ""
             )
             + (
                 f"<div class='summary-pill'>Mean DA body: {format_float(merged['da_body_pct'].mean(), 2)}%</div>"
