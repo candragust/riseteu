@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 from docx import Document
@@ -13,6 +14,16 @@ from docx.oxml.ns import qn
 from docx.shared import Inches
 from docx.shared import Pt
 from docx.shared import RGBColor
+
+try:
+    from PIL import Image, ImageChops
+except ImportError:  # pragma: no cover - generator still works without Pillow.
+    Image = None
+    ImageChops = None
+
+
+IMAGE_TRIM_PADDING_PX = 12
+IMAGE_TRIM_TOLERANCE = 8
 
 
 def strip_inline_markdown(text: str) -> str:
@@ -134,7 +145,12 @@ def add_image(doc: Document, image_path: Path, caption: str | None = None) -> No
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run()
-    run.add_picture(str(image_path), width=Inches(6.2))
+    picture_path = prepare_docx_image(image_path)
+    try:
+        run.add_picture(str(picture_path), width=Inches(6.2))
+    finally:
+        if picture_path != image_path:
+            picture_path.unlink(missing_ok=True)
     p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.space_before = Pt(0)
 
@@ -146,6 +162,42 @@ def add_image(doc: Document, image_path: Path, caption: str | None = None) -> No
         cp.paragraph_format.line_spacing = 1.5
         cp.paragraph_format.space_after = Pt(0)
         cp.paragraph_format.space_before = Pt(0)
+
+
+def prepare_docx_image(image_path: Path) -> Path:
+    """Return a temporary copy with outer white margins trimmed, if useful."""
+    if Image is None or ImageChops is None:
+        return image_path
+
+    try:
+        with Image.open(image_path) as img:
+            rgb = img.convert("RGBA")
+            white_bg = Image.new("RGBA", rgb.size, (255, 255, 255, 255))
+            flattened = Image.alpha_composite(white_bg, rgb).convert("RGB")
+            background = Image.new("RGB", flattened.size, "white")
+            diff = ImageChops.difference(flattened, background).convert("L")
+            mask = diff.point(lambda px: 255 if px > IMAGE_TRIM_TOLERANCE else 0)
+            bbox = mask.getbbox()
+            if bbox is None:
+                return image_path
+
+            left, top, right, bottom = bbox
+            left = max(0, left - IMAGE_TRIM_PADDING_PX)
+            top = max(0, top - IMAGE_TRIM_PADDING_PX)
+            right = min(flattened.width, right + IMAGE_TRIM_PADDING_PX)
+            bottom = min(flattened.height, bottom + IMAGE_TRIM_PADDING_PX)
+
+            if (left, top, right, bottom) == (0, 0, flattened.width, flattened.height):
+                return image_path
+
+            cropped = flattened.crop((left, top, right, bottom))
+            tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
+            tmp_path = Path(tmp.name)
+            tmp.close()
+            cropped.save(tmp_path)
+            return tmp_path
+    except Exception:
+        return image_path
 
 
 def set_table_borders(table) -> None:

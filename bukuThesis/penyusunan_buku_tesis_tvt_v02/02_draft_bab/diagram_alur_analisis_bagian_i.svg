@@ -1,87 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F4E79"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B9BD5"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#70AD47"/></marker><marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7030A0"/></marker></defs>
 <rect width="1600" height="900" fill="white"/>
-<rect x="35" y="25" width="1530" height="53" fill="#1F4E79"/>
-<text x="800" y="60" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="white">Skema Alur Analisis Bagian I: H4 dan D1 Setara</text>
-<rect x="70" y="105" width="455" height="74" rx="14" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
-<text x="297.5" y="138.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">1. Fondasi Eksperimen</text>
-<text x="297.5" y="162.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">ARIMA, FLF-LSTM, FLF-BiLSTM, OHLC</text>
-<rect x="572" y="105" width="455" height="74" rx="14" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
-<text x="799.5" y="138.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">2. Protokol Evaluasi</text>
-<text x="799.5" y="162.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">Walk-forward, MAE, R², DA, visual OHLC</text>
-<rect x="1075" y="105" width="455" height="74" rx="14" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
-<text x="1302.5" y="126.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">3. Analisis Pendukung</text>
-<text x="1302.5" y="150.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">MAE/ATR, loss/val_loss, residual, candle</text>
-<text x="1302.5" y="174.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">coherence</text>
-<line x1="525" y1="142" x2="572" y2="142" stroke="#1F4E79" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="1027" y1="142" x2="1075" y2="142" stroke="#1F4E79" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="800" y1="180" x2="420" y2="225" stroke="#1F4E79" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="800" y1="180" x2="1180" y2="225" stroke="#1F4E79" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="70" y="225" width="700" height="54" rx="10" fill="#5B9BD5" stroke="#5B9BD5" stroke-width="2"/>
-<text x="420.0" y="261.6" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="white">4A. Analisis Kerangka Waktu H4</text>
-<rect x="830" y="225" width="700" height="54" rx="10" fill="#70AD47" stroke="#70AD47" stroke-width="2"/>
-<text x="1180.0" y="261.6" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="white">4B. Analisis Kerangka Waktu D1</text>
-<rect x="70" y="300" width="240" height="58" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="190.0" y="325.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">1. Ringkasan hasil</text>
-<text x="190.0" y="346.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">agregat</text>
-<rect x="325" y="300" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
-<text x="547.5" y="335.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">MAE/MAE (pips), R², Directional Accuracy</text>
-<rect x="830" y="300" width="240" height="58" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="950.0" y="325.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">1. Ringkasan hasil</text>
-<text x="950.0" y="346.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">agregat</text>
-<rect x="1085" y="300" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
-<text x="1307.5" y="335.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">MAE/MAE (pips), R², Directional Accuracy</text>
-<rect x="70" y="372" width="240" height="58" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="190.0" y="407.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">2. Komponen OHLC dan fold</text>
-<rect x="325" y="372" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
-<text x="547.5" y="407.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">Open, High, Low, Close; konsistensi antar fold</text>
-<rect x="830" y="372" width="240" height="58" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="950.0" y="407.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">2. Komponen OHLC dan fold</text>
-<rect x="1085" y="372" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
-<text x="1307.5" y="407.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">Open, High, Low, Close; konsistensi antar fold</text>
-<rect x="70" y="444" width="240" height="58" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="190.0" y="469.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">3. Visual OHLC aktual vs</text>
-<text x="190.0" y="490.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">prediksi</text>
-<rect x="325" y="444" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
-<text x="547.5" y="479.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">level, range, pola candle, dan deviasi lokal</text>
-<rect x="830" y="444" width="240" height="58" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="950.0" y="469.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">3. Visual OHLC aktual vs</text>
-<text x="950.0" y="490.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">prediksi</text>
-<rect x="1085" y="444" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
-<text x="1307.5" y="479.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">level, range, pola candle, dan deviasi lokal</text>
-<rect x="70" y="516" width="240" height="58" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="190.0" y="541.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">4. Error relatif dan</text>
-<text x="190.0" y="562.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">kondisi ekstrem</text>
-<rect x="325" y="516" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
-<text x="547.5" y="541.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">MAE/ATR, outlier, shock candle, expansion</text>
-<text x="547.5" y="562.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">candle</text>
-<rect x="830" y="516" width="240" height="58" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="950.0" y="541.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">4. Error relatif dan</text>
-<text x="950.0" y="562.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">kondisi ekstrem</text>
-<rect x="1085" y="516" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
-<text x="1307.5" y="541.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">MAE/ATR, outlier, shock candle, expansion</text>
-<text x="1307.5" y="562.0" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">candle</text>
-<rect x="70" y="588" width="240" height="58" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="190.0" y="623.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">5. Diagnostik pendukung</text>
-<rect x="325" y="588" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
-<text x="547.5" y="623.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">loss/val_loss, residual ARIMA, candle coherence</text>
-<rect x="830" y="588" width="240" height="58" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="950.0" y="623.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#1F1F1F">5. Diagnostik pendukung</text>
-<rect x="1085" y="588" width="445" height="58" rx="14" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
-<text x="1307.5" y="623.8" text-anchor="middle" font-family="Arial" font-size="17" font-weight="400" fill="#1F1F1F">loss/val_loss, residual ARIMA, candle coherence</text>
-<rect x="70" y="670" width="700" height="70" rx="14" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
-<text x="420.0" y="701.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">Simpulan Analisis H4</text>
-<text x="420.0" y="725.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">FLF-LSTM menjadi model utama pada H4</text>
-<rect x="830" y="670" width="700" height="70" rx="14" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
-<text x="1180.0" y="701.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">Simpulan Analisis D1</text>
-<text x="1180.0" y="725.0" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#1F1F1F">FLF-BiLSTM menjadi model utama pada D1</text>
-<line x1="420" y1="742" x2="620" y2="775" stroke="#5B9BD5" stroke-width="3" marker-end="url(#arrowBlue)"/>
-<line x1="1180" y1="742" x2="980" y2="775" stroke="#70AD47" stroke-width="3" marker-end="url(#arrowGreen)"/>
-<rect x="440" y="775" width="720" height="62" rx="14" fill="#EDE7F6" stroke="#7030A0" stroke-width="2"/>
-<text x="800.0" y="791.6" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">5. Sintesis Lintas-Kerangka Waktu</text>
-<text x="800.0" y="813.2" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">FLF mengungguli ARIMA pada akurasi agregat; arsitektur terbaik</text>
-<text x="800.0" y="834.8" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">bergantung pada karakter temporal data.</text>
-<line x1="800" y1="837" x2="800" y2="857" stroke="#7030A0" stroke-width="3" marker-end="url(#arrowPurple)"/>
-<rect x="300" y="855" width="1000" height="40" rx="10" fill="#FCE4D6" stroke="#ED7D31" stroke-width="2"/>
-<text x="800.0" y="882.2" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">6. Kesimpulan Bagian I: estimasi level dan range OHLC berdasarkan evaluasi kronologis</text>
+<rect x="35" y="25" width="1530" height="53" rx="0" fill="#1F4E79" stroke="#1F4E79" stroke-width="2"/>
+<text x="800.0" y="62.0" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="#FFFFFF">Skema Alur Pembahasan Bagian I Berdasarkan Judul Subbab</text>
+<rect x="70" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="180.0" y="128.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.1 Implementasi dan</text>
+<text x="180.0" y="146.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Dasar Pelaporan</text>
+<rect x="315" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="425.0" y="119.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.2 Lingkungan</text>
+<text x="425.0" y="137.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Implementasi dan Alur</text>
+<text x="425.0" y="155.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Eksperimen</text>
+<rect x="560" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="670.0" y="119.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.3 Dataset,</text>
+<text x="670.0" y="137.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Prapemrosesan, dan</text>
+<text x="670.0" y="155.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Desain Split Eksperimen</text>
+<rect x="805" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="915.0" y="137.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.4 Implementasi Model</text>
+<rect x="1050" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="1160.0" y="128.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.5 Optimasi</text>
+<text x="1160.0" y="146.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">Hiperparameter</text>
+<rect x="1295" y="96" width="220" height="72" rx="12" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="1405.0" y="128.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.6 Protokol Evaluasi</text>
+<text x="1405.0" y="146.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">dan Metrik</text>
+<line x1="290" y1="132" x2="315" y2="132" stroke="#1F4E79" stroke-width="2"/>
+<line x1="535" y1="132" x2="560" y2="132" stroke="#1F4E79" stroke-width="2"/>
+<line x1="780" y1="132" x2="805" y2="132" stroke="#1F4E79" stroke-width="2"/>
+<line x1="1025" y1="132" x2="1050" y2="132" stroke="#1F4E79" stroke-width="2"/>
+<line x1="1270" y1="132" x2="1295" y2="132" stroke="#1F4E79" stroke-width="2"/>
+<line x1="800" y1="176" x2="420" y2="205" stroke="#1F4E79" stroke-width="2"/>
+<line x1="800" y1="176" x2="1180" y2="205" stroke="#1F4E79" stroke-width="2"/>
+<rect x="70" y="205" width="700" height="45" rx="10" fill="#5B9BD5" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="235.9" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#FFFFFF">I.7 Hasil Pengujian H4</text>
+<rect x="830" y="205" width="700" height="45" rx="10" fill="#70AD47" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="235.9" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#FFFFFF">I.8 Hasil Pengujian D1</text>
+<rect x="70" y="263" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="283.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.1 Ringkasan Hasil H4</text>
+<rect x="70" y="300" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="320.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.2 Perbandingan Per Komponen OHLC H4</text>
+<rect x="70" y="337" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="357.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.3 Perbandingan Per Fold H4</text>
+<rect x="70" y="374" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="394.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.4 Konvergensi dan Visual Prediksi H4</text>
+<rect x="70" y="411" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="431.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.5 MAE AVG terhadap ATR12 H4</text>
+<rect x="70" y="448" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="468.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.6 Audit Outlier H4</text>
+<rect x="70" y="485" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="505.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.7 Audit Candle Coherence ARIMA H4</text>
+<rect x="70" y="522" width="700" height="31" rx="9" fill="#DDEBF7" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="542.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.8 Diagnostik Residual ARIMA H4</text>
+<rect x="70" y="559" width="700" height="31" rx="9" fill="#FFFFFF" stroke="#5B9BD5" stroke-width="2"/>
+<text x="420.0" y="579.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.7.9 Kesimpulan H4</text>
+<rect x="830" y="263" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="283.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.1 Ringkasan Hasil D1</text>
+<rect x="830" y="300" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="320.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.2 Perbandingan Per Komponen OHLC D1</text>
+<rect x="830" y="337" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="357.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.3 Perbandingan Per Fold D1</text>
+<rect x="830" y="374" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="394.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.4 Konvergensi dan Visual Prediksi D1</text>
+<rect x="830" y="411" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="431.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.5 MAE AVG terhadap ATR12 D1</text>
+<rect x="830" y="448" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="468.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.6 Audit Candle Coherence ARIMA D1</text>
+<rect x="830" y="485" width="700" height="31" rx="9" fill="#E2EFDA" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="505.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.7 Diagnostik Residual ARIMA D1</text>
+<rect x="830" y="522" width="700" height="31" rx="9" fill="#FFFFFF" stroke="#70AD47" stroke-width="2"/>
+<text x="1180.0" y="542.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1F1F1F">I.8.8 Kesimpulan D1</text>
+<line x1="420" y1="600" x2="800" y2="613" stroke="#5B9BD5" stroke-width="2"/>
+<line x1="1180" y1="560" x2="800" y2="613" stroke="#70AD47" stroke-width="2"/>
+<rect x="300" y="612" width="1000" height="36" rx="9" fill="#EDE7F6" stroke="#7030A0" stroke-width="2"/>
+<text x="800.0" y="636.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">I.9 Analisis Kinerja Arsitektur Pembelajaran Mendalam</text>
+<line x1="800" y1="648" x2="800" y2="660" stroke="#7030A0" stroke-width="2"/>
+<rect x="300" y="660" width="1000" height="36" rx="9" fill="#EDE7F6" stroke="#7030A0" stroke-width="2"/>
+<text x="800.0" y="684.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">I.10 Sintesis Lintas-Kerangka Waktu</text>
+<line x1="800" y1="696" x2="800" y2="708" stroke="#7030A0" stroke-width="2"/>
+<rect x="300" y="708" width="1000" height="36" rx="9" fill="#FCE4D6" stroke="#ED7D31" stroke-width="2"/>
+<text x="800.0" y="732.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">I.11 Pembahasan Hasil</text>
+<line x1="800" y1="744" x2="800" y2="756" stroke="#ED7D31" stroke-width="2"/>
+<rect x="300" y="756" width="1000" height="36" rx="9" fill="#F2F2F2" stroke="#1F4E79" stroke-width="2"/>
+<text x="800.0" y="780.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">I.12 Keterlacakan Eksperimen</text>
+<line x1="800" y1="792" x2="800" y2="804" stroke="#1F4E79" stroke-width="2"/>
+<rect x="300" y="804" width="1000" height="36" rx="9" fill="#FCE4D6" stroke="#ED7D31" stroke-width="2"/>
+<text x="800.0" y="828.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#1F1F1F">I.13 Kesimpulan Bagian I</text>
 </svg>

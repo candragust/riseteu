@@ -1,4 +1,4 @@
-﻿# I. IMPLEMENTASI DAN PEMBAHASAN HASIL
+# I. IMPLEMENTASI DAN PEMBAHASAN HASIL
 
 Bagian ini membahas implementasi, protokol pengujian, hasil evaluasi, dan pembahasan terhadap tiga pendekatan prediksi `Open`, `High`, `Low`, dan `Close` (OHLC) pada pasangan mata uang `EUR/USD`. Tiga pendekatan yang dievaluasi adalah `ARIMA` sebagai baseline statistik klasik, `FLF-LSTM`, dan `FLF-BiLSTM`. Evaluasi dilakukan pada dua kerangka waktu, yaitu `H4` sebagai skenario utama dan `D1` sebagai validasi lintas-kerangka waktu.
 
@@ -196,13 +196,11 @@ Berdasarkan Tabel 15, `FLF-LSTM` menjadi model utama pada H4 berdasarkan rerata 
 
 `FLF-BiLSTM` unggul pada `Akurasi Arah (DA)` dengan nilai `52.21%`. Namun, karena DA hanya mengukur arah body candle dan tidak mengukur besarnya deviasi harga, keunggulan ini tidak cukup untuk menjadikan `FLF-BiLSTM` sebagai model utama H4. `ARIMA` tetap penting sebagai baseline statistik, tetapi performa agregatnya masih tertinggal dari dua model FLF.
 
-![Gambar 7. Ringkasan perbandingan model H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_comparison_summary.png)
+Berdasarkan Tabel 15, `FLF-LSTM` merupakan model utama pada H4. Model ini menghasilkan `MAE AVG` sebesar `10.5792` pips, lebih rendah daripada `ARIMA` sebesar `14.1898` pips dan `FLF-BiLSTM` sebesar `11.3987` pips. Selisih `FLF-LSTM` terhadap `ARIMA` mencapai `3.6106` pips atau sekitar `25.45%`, sedangkan selisihnya terhadap `FLF-BiLSTM` mencapai `0.8195` pips atau sekitar `7.19%`. Dari sisi kesesuaian pola, `FLF-LSTM` menghasilkan `R²_corr AVG HLC` tertinggi sebesar `0.9120`. Dari sisi koefisien determinasi, `FLF-LSTM` juga menghasilkan `R²_det AVG HLC` tertinggi sebesar `0.9044`.
 
-Gambar 7 memperjelas bahwa `FLF-LSTM` merupakan model utama pada H4. Model ini menghasilkan `MAE AVG` sebesar `10.5792` pips, lebih rendah daripada `ARIMA` sebesar `14.1898` pips dan `FLF-BiLSTM` sebesar `11.3987` pips. Selisih `FLF-LSTM` terhadap `ARIMA` mencapai `3.6106` pips atau sekitar `25.45%`, sedangkan selisihnya terhadap `FLF-BiLSTM` mencapai `0.8195` pips atau sekitar `7.19%`. Dari sisi kesesuaian pola, `FLF-LSTM` menghasilkan `R²_corr AVG HLC` tertinggi sebesar `0.9120`. Dari sisi koefisien determinasi, `FLF-LSTM` juga menghasilkan `R²_det AVG HLC` tertinggi sebesar `0.9044`.
+Ringkasan pada Tabel 15 juga menunjukkan bahwa keunggulan `FLF-LSTM` tidak hanya muncul pada `MAE AVG`, tetapi juga pada `R²_corr AVG HLC` dan `R²_det AVG HLC`. Artinya, posisi `FLF-LSTM` sebagai model utama H4 didukung oleh error yang lebih rendah sekaligus kesesuaian pola yang lebih kuat. Lampiran Gambar L-1 menyajikan visualisasi ringkas atas perbandingan model H4 tersebut.
 
-Temuan pada Gambar 7 juga menunjukkan konsistensi keunggulan `FLF-LSTM`, bukan sekadar nilai rata-rata yang lebih baik. Model ini memperoleh nilai terbaik pada `MAE AVG`, `R²_corr AVG HLC`, dan `R²_det AVG HLC` di seluruh fold evaluasi. Pada pembacaan per komponen, `FLF-LSTM` unggul untuk `Open`, `High`, dan `Low`, sedangkan `ARIMA` masih lebih rendah pada `MAE Close`. Pola ini menunjukkan bahwa `FLF-LSTM` lebih kuat dalam membaca struktur harga intraperiode, terutama pada komponen yang berkaitan dengan range candle.
-
-Metrik `Akurasi Arah (DA)` memberi catatan berbeda. `FLF-BiLSTM` memiliki DA tertinggi sebesar `52.21%` dan memperoleh nilai DA terbaik pada dua dari tiga fold, tetapi metrik arah ini tidak sejalan dengan metrik error agregat, `R²_corr`, dan `R²_det`. DA berperan sebagai indikator pendukung arah body candle, bukan dasar utama pemilihan model. Gambar tersebut juga menegaskan keterbatasan baseline ARIMA dari sisi candle coherence, yaitu terdapat `90` invalid candle dari `396` sampel atau sekitar `22.73%`, meskipun tidak ditemukan kasus `pred_high < pred_low`. `ARIMA` tetap berguna sebagai baseline statistik, tetapi pemilihan model utama H4 lebih tepat diarahkan pada `FLF-LSTM` karena model ini menyeimbangkan error rendah, kesesuaian pola yang kuat, dan konsistensi fold.
+Metrik `Akurasi Arah (DA)` memberi catatan berbeda. `FLF-BiLSTM` memiliki DA tertinggi sebesar `52.21%` dan memperoleh nilai DA terbaik pada dua dari tiga fold, tetapi metrik arah ini tidak sejalan dengan metrik error agregat, `R²_corr`, dan `R²_det`. DA berperan sebagai indikator pendukung arah body candle, bukan dasar utama pemilihan model. Keterbatasan baseline ARIMA dari sisi candle coherence dibahas secara khusus pada Tabel 19, yaitu terdapat `90` invalid candle dari `396` sampel atau sekitar `22.73%`, meskipun tidak ditemukan kasus `pred_high < pred_low`. `ARIMA` tetap berguna sebagai baseline statistik, tetapi pemilihan model utama H4 lebih tepat diarahkan pada `FLF-LSTM` karena model ini menyeimbangkan error rendah, kesesuaian pola yang kuat, dan konsistensi fold.
 
 ### I.7.2 Perbandingan Per Komponen OHLC H4
 
@@ -238,19 +236,19 @@ Selain tabel metrik, hasil H4 dianalisis melalui kurva pelatihan dan visual aktu
 
 Gambar yang disisipkan pada subbagian ini berasal dari laporan visual dan data prediksi eksperimen yang sudah dirapikan untuk kebutuhan naskah tesis.
 
-![Gambar 8. Kurva loss FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_loss.png)
+![Gambar 7. Kurva loss FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_loss.png)
 
-![Gambar 9. Kurva loss FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_loss.png)
+![Gambar 8. Kurva loss FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_loss.png)
 
-Gambar 8 dan Gambar 9 menunjukkan bahwa proses pelatihan model FLF pada H4 mencapai konvergensi secara cepat. Nilai loss turun tajam pada epoch awal, kemudian bergerak mendatar pada nilai yang rendah. Pola val_loss yang relatif dekat dengan loss menunjukkan bahwa model tidak memperlihatkan divergensi validasi yang kuat pada fold evaluasi akhir. Perbedaan performa H4 terutama ditentukan oleh kualitas prediksi OHLC dan respons terhadap candle ekstrem, bukan oleh kegagalan konvergensi pelatihan.
+Gambar 7 dan Gambar 8 menunjukkan bahwa proses pelatihan model FLF pada H4 mencapai konvergensi secara cepat. Nilai loss turun tajam pada epoch awal, kemudian bergerak mendatar pada nilai yang rendah. Pola val_loss yang relatif dekat dengan loss menunjukkan bahwa model tidak memperlihatkan divergensi validasi yang kuat pada fold evaluasi akhir. Perbedaan performa H4 terutama ditentukan oleh kualitas prediksi OHLC dan respons terhadap candle ekstrem, bukan oleh kegagalan konvergensi pelatihan.
 
-![Gambar 10. Aktual vs prediksi OHLC FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_ohlc.png)
+![Gambar 9. Aktual vs prediksi OHLC FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_ohlc.png)
 
-![Gambar 11. Aktual vs prediksi OHLC FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_ohlc.png)
+![Gambar 10. Aktual vs prediksi OHLC FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_ohlc.png)
 
-![Gambar 12. Aktual vs prediksi OHLC ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_ohlc_actual_pred.png)
+![Gambar 11. Aktual vs prediksi OHLC ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_ohlc_actual_pred.png)
 
-Gambar 10 sampai Gambar 12 memperlihatkan kesesuaian aktual dan prediksi pada komponen `Open`, `High`, `Low`, dan `Close`. Visual ini mendukung pembacaan bahwa `FLF-LSTM` kuat secara rata-rata dan konsisten mengikuti pola `HLC` pada fold evaluasi H4.
+Gambar 9 sampai Gambar 11 memperlihatkan kesesuaian aktual dan prediksi pada komponen `Open`, `High`, `Low`, dan `Close`. Visual ini mendukung pembacaan bahwa `FLF-LSTM` kuat secara rata-rata dan konsisten mengikuti pola `HLC` pada fold evaluasi H4.
 
 ### I.7.5 MAE AVG terhadap ATR12 H4
 
@@ -266,37 +264,37 @@ Untuk memberi konteks praktis terhadap nilai MAE, error rata-rata dibandingkan d
 
 `FLF-LSTM` menghasilkan MAE paling rendah sekaligus error paling kecil relatif terhadap ATR12. Nilai `MAE AVG / ATR12` sebesar `35.91%` menunjukkan bahwa rata-rata error model jauh di bawah ukuran volatilitas pasar. Selain itu, `97.01%` titik prediksi `FLF-LSTM` memiliki `Average Absolute Error` di bawah ATR12.
 
-Rangkaian Gambar 13 sampai Gambar 21 menampilkan tiga jenis bukti visual untuk H4. Ringkasan MAE/ATR digunakan untuk membaca metrik agregat dan catatan outlier; overlay candle aktual-prediksi digunakan untuk memeriksa bentuk candle dan level harga; sedangkan grafik `Error AVG per Candle vs ATR` digunakan untuk melihat apakah lonjakan error masih berada dalam konteks volatilitas pasar.
+Rangkaian Gambar 12 sampai Gambar 20 digunakan sebagai pelengkap visual untuk pembacaan MAE terhadap ATR12 pada H4. Uraian panel MAE/ATR bertumpu pada tabel agregat, yaitu `MAE AVG`, rerata `ATR12`, rasio `MAE AVG / ATR12`, serta proporsi `Error AVG` terhadap `ATR12`.
 
-![Gambar 13. MAE/ATR FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_mae_atr.png)
+![Gambar 12. MAE/ATR FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_mae_atr.png)
 
-Gambar 13 memperlihatkan bahwa lonjakan `Error AVG` pada `FLF-LSTM` terutama muncul ketika candle aktual bergerak sangat impulsif, sementara prediksi model tetap relatif halus. Pada indeks gabungan `135` tanggal `2025-08-01 12:00:00`, error rata-rata mencapai sekitar `67.06` pips; candle aktual memiliki range `167.0` pips dan body `138.8` pips, sedangkan prediksi hanya membentuk range `39.0` pips dan body `1.4` pips. Pada indeks gabungan `226` tanggal `2025-08-22 16:00:00`, error rata-rata mencapai sekitar `59.31` pips; candle aktual memiliki range `134.7` pips dan body `113.2` pips, sedangkan prediksi hanya membentuk range `26.8` pips dan body `2.5` pips. Outlier pada gambar ini mengindikasikan underreaction terhadap shock candle beramplitudo besar, bukan gangguan visualisasi.
+Pada panel MAE/ATR `FLF-LSTM` H4, tabel agregat menunjukkan `MAE AVG` sebesar `10.5792` pips, rerata `ATR12` sebesar `29.4582` pips, rasio `MAE AVG / ATR12` sebesar `35.91%`, dan `97.01%` titik error berada di bawah `ATR12`. Angka ini konsisten dengan Tabel 18 bahwa `FLF-LSTM` memiliki error relatif paling kecil pada H4.
 
-![Gambar 14. Overlay candle aktual-prediksi FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_candle_overlay.png)
+![Gambar 13. Overlay candle aktual-prediksi FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_candle_overlay.png)
 
-![Gambar 15. Error AVG per candle vs ATR FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_error_avg_atr.png)
+![Gambar 14. Error AVG per candle vs ATR FLF-LSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_lstm_error_avg_atr.png)
 
-![Gambar 16. MAE/ATR FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_mae_atr.png)
+![Gambar 15. MAE/ATR FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_mae_atr.png)
 
-Gambar 16 menunjukkan pola yang sejenis pada `FLF-BiLSTM`. Pada indeks gabungan `135`, error rata-rata sekitar `68.22` pips terjadi ketika candle aktual memiliki range `167.0` pips dan body `138.8` pips, sedangkan prediksi hanya membentuk range `32.5` pips dan body `0.4` pips. Pada indeks gabungan `226`, error rata-rata sekitar `63.01` pips terjadi ketika candle aktual memiliki range `134.7` pips dan body `113.2` pips, sedangkan prediksi hanya membentuk range `27.1` pips dan body `0.5` pips. Temuan ini menunjukkan bahwa arsitektur bidirectional belum otomatis membuat prediksi lebih responsif terhadap expansion candle; model masih cenderung meratakan amplitudo candle yang ekstrem.
+Pada panel MAE/ATR `FLF-BiLSTM` H4, tabel agregat menunjukkan `MAE AVG` sebesar `11.3987` pips, rerata `ATR12` sebesar `29.4582` pips, rasio `MAE AVG / ATR12` sebesar `38.69%`, dan `96.02%` titik error berada di bawah `ATR12`. Nilai tersebut masih lebih baik daripada ARIMA, tetapi belum melampaui `FLF-LSTM` pada error relatif terhadap volatilitas.
 
-![Gambar 17. Overlay candle aktual-prediksi FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_candle_overlay.png)
+![Gambar 16. Overlay candle aktual-prediksi FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_candle_overlay.png)
 
-![Gambar 18. Error AVG per candle vs ATR FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_error_avg_atr.png)
+![Gambar 17. Error AVG per candle vs ATR FLF-BiLSTM H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_bilstm_error_avg_atr.png)
 
-![Gambar 19. MAE/ATR ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_mae_atr.png)
+![Gambar 18. MAE/ATR ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_mae_atr.png)
 
-Gambar 19 memberi catatan khusus untuk `ARIMA` terkait candle coherence. Karena setiap komponen OHLC diprediksi sebagai deret yang terpisah, struktur candle hasil prediksi tidak selalu koheren. Pada H4 tidak ditemukan kasus `pred_high < pred_low`, tetapi terdapat `90` invalid candle dari `396` sampel, atau sekitar `22.73%`. Invalid candle terutama terjadi karena `pred_open` atau `pred_close` berada di luar rentang `[pred_low, pred_high]`. Oleh sebab itu, visual ARIMA lebih aman digunakan untuk membaca estimasi level dan range harga daripada bentuk candle yang sepenuhnya valid.
+Pada panel MAE/ATR `ARIMA` H4, tabel agregat menunjukkan `MAE AVG` sebesar `14.1898` pips, rerata `ATR12` sebesar `29.4582` pips, rasio `MAE AVG / ATR12` sebesar `48.17%`, dan `92.29%` titik error berada di bawah `ATR12`. Posisi ini menempatkan ARIMA sebagai baseline yang masih berguna, tetapi error relatifnya paling besar di antara tiga model H4.
 
-![Gambar 20. Overlay candle aktual-prediksi ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_candle_overlay.png)
+![Gambar 19. Overlay candle aktual-prediksi ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_candle_overlay.png)
 
-![Gambar 21. Error AVG per candle vs ATR ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_error_avg_atr.png)
+![Gambar 20. Error AVG per candle vs ATR ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_error_avg_atr.png)
 
 Pada overlay candle H4, `FLF-LSTM` dan `FLF-BiLSTM` sama-sama mengikuti level harga utama, tetapi candle prediksi tampak lebih halus daripada candle aktual ketika terjadi ekspansi range. Pola ini sejalan dengan grafik `Error AVG vs ATR`: mayoritas titik error berada di bawah ATR12, tetapi beberapa lonjakan muncul ketika candle aktual bergerak jauh lebih besar daripada volatilitas rata-rata. `ARIMA` tetap berguna sebagai pembanding level, namun overlay ARIMA harus dibaca bersama audit candle coherence karena komponen OHLC diprediksi secara independen.
 
 ### I.7.6 Audit Outlier H4
 
-Rincian pada Gambar 13 dan Gambar 16 menunjukkan bahwa outlier H4 terkonsentrasi pada candle beramplitudo besar. Pada dua titik utama, yaitu indeks gabungan `135` dan `226`, kedua model FLF masih menghasilkan candle prediksi yang jauh lebih sempit daripada candle aktual. Secara metodologis, temuan ini penting karena memperlihatkan batas kemampuan model `OHLC-only`: model dapat mengikuti level harga utama, tetapi belum selalu menangkap perubahan amplitudo secara cepat ketika terjadi shock candle. Outlier H4 bukan masalah visualisasi, melainkan indikasi keterbatasan respons model terhadap ekspansi range yang mendadak.
+Pada audit per-candle, outlier H4 terkonsentrasi pada candle beramplitudo besar. Pada dua titik utama, yaitu indeks gabungan `135` dan `226`, kedua model FLF masih menghasilkan candle prediksi yang jauh lebih sempit daripada candle aktual. Secara metodologis, temuan ini penting karena memperlihatkan batas kemampuan model `OHLC-only`: model dapat mengikuti level harga utama, tetapi belum selalu menangkap perubahan amplitudo secara cepat ketika terjadi shock candle. Outlier H4 bukan masalah visualisasi, melainkan indikasi keterbatasan respons model terhadap ekspansi range yang mendadak.
 
 ### I.7.7 Audit Candle Coherence ARIMA H4
 
@@ -329,9 +327,9 @@ Hasil pada Tabel 20 menunjukkan bahwa bias rata-rata residual H4 sangat kecil, b
 
 Ringkasan diagnostik residual H4 disusun dari residual pada fold evaluasi akhir dan divalidasi terhadap metrik utama ARIMA. Validasi ini memastikan bahwa nilai residual yang dianalisis konsisten dengan hasil perbandingan model.
 
-![Gambar 22. Diagnostik residual ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_residual.png)
+![Gambar 21. Diagnostik residual ARIMA H4](../03_tabel_gambar/assets_bagian_i_tvt_v02/h4_arima_residual.png)
 
-Gambar 22 memperkuat hasil diagnostik residual H4. Sebaran residual berada di sekitar nol sehingga bias rata-rata ARIMA relatif kecil, tetapi pola autokorelasi belum sepenuhnya hilang pada beberapa komponen. Temuan ini konsisten dengan hasil Ljung-Box pada Tabel 20: ARIMA dapat menjadi baseline level harga yang cukup interpretatif, tetapi belum sepenuhnya menangkap struktur temporal residual pada seluruh komponen OHLC.
+Tabel 20 menjadi dasar pembacaan diagnostik residual H4, sedangkan Gambar 21 memperlihatkan pola visualnya. Bias rata-rata ARIMA relatif kecil, tetapi sebagian residual masih menyimpan struktur autokorelasi. Temuan ini konsisten dengan hasil Ljung-Box pada Tabel 20: ARIMA dapat menjadi baseline level harga yang cukup interpretatif, tetapi belum sepenuhnya menangkap struktur temporal residual pada seluruh komponen OHLC.
 
 ### I.7.9 Kesimpulan H4
 
@@ -355,13 +353,11 @@ Berbeda dari H4, model utama pada D1 adalah `FLF-BiLSTM`. Model ini menghasilkan
 
 Hasil ini menunjukkan bahwa keunggulan arsitektur tidak bersifat universal. `FLF-LSTM` lebih kuat pada H4, tetapi `FLF-BiLSTM` lebih kuat pada D1. Meskipun demikian, keluarga model FLF tetap konsisten mengungguli ARIMA pada akurasi agregat.
 
-![Gambar 23. Ringkasan perbandingan model D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_comparison_summary.png)
+Berdasarkan Tabel 21, `FLF-BiLSTM` merupakan model utama pada D1. Model ini menghasilkan `MAE AVG` sebesar `26.2271` pips, lebih rendah daripada `ARIMA` sebesar `37.6320` pips dan `FLF-LSTM` sebesar `32.3139` pips. Selisih `FLF-BiLSTM` terhadap `ARIMA` mencapai `11.4049` pips atau sekitar `30.31%`, sedangkan selisihnya terhadap `FLF-LSTM` mencapai `6.0868` pips atau sekitar `18.84%`. Dari sisi kesesuaian pola, `FLF-BiLSTM` memiliki `R²_corr AVG HLC` tertinggi sebesar `0.5963`. Dari sisi koefisien determinasi, `FLF-BiLSTM` juga menghasilkan `R²_det AVG HLC` tertinggi sebesar `0.4501`.
 
-Gambar 23 menegaskan bahwa `FLF-BiLSTM` merupakan model utama pada D1. Model ini menghasilkan `MAE AVG` sebesar `26.2271` pips, lebih rendah daripada `ARIMA` sebesar `37.6320` pips dan `FLF-LSTM` sebesar `32.3139` pips. Selisih `FLF-BiLSTM` terhadap `ARIMA` mencapai `11.4049` pips atau sekitar `30.31%`, sedangkan selisihnya terhadap `FLF-LSTM` mencapai `6.0868` pips atau sekitar `18.84%`. Dari sisi kesesuaian pola, `FLF-BiLSTM` memiliki `R²_corr AVG HLC` tertinggi sebesar `0.5963`. Dari sisi koefisien determinasi, `FLF-BiLSTM` juga menghasilkan `R²_det AVG HLC` tertinggi sebesar `0.4501`.
+Ringkasan pada Tabel 21 memperlihatkan bahwa keunggulan `FLF-BiLSTM` pada D1 terutama muncul pada metrik agregat. Rincian per komponen pada subbagian berikutnya menunjukkan bahwa `FLF-BiLSTM` unggul untuk `Open`, `High`, dan `Low`, sedangkan `ARIMA` masih lebih rendah pada `MAE Close`. Pada metrik `R²_corr`, `FLF-BiLSTM` unggul pada seluruh komponen OHLC, termasuk `Close` secara tipis. Pola ini menunjukkan bahwa `FLF-BiLSTM` lebih kuat dalam membaca struktur range candle harian, meskipun error komponen penutupan masih menjadi ruang kelemahan relatif bagi model FLF. Lampiran Gambar L-2 menyajikan visualisasi ringkas atas perbandingan model D1 tersebut.
 
-Temuan pada Gambar 23 memperlihatkan bahwa keunggulan `FLF-BiLSTM` pada D1 lebih merata dibanding pola H4. Pada metrik MAE per komponen, `FLF-BiLSTM` unggul untuk `Open`, `High`, dan `Low`, sedangkan `ARIMA` masih lebih rendah pada `MAE Close`. Pada metrik `R²_corr`, `FLF-BiLSTM` unggul pada seluruh komponen OHLC, termasuk `Close` secara tipis. Pola ini menunjukkan bahwa `FLF-BiLSTM` lebih kuat dalam membaca struktur range candle harian, meskipun error komponen penutupan masih menjadi ruang kelemahan relatif bagi model FLF.
-
-Metrik `Akurasi Arah (DA)` pada D1 menunjukkan nilai tertinggi yang sama untuk `FLF-LSTM` dan `FLF-BiLSTM`, yaitu `51.66%`. Kesamaan ini menunjukkan bahwa keunggulan `FLF-BiLSTM` tidak terutama berasal dari kemampuan membaca arah body candle, melainkan dari penurunan error agregat dan peningkatan kesesuaian pola. Gambar 23 juga menegaskan keterbatasan struktural `ARIMA` dari sisi candle coherence, yaitu terdapat `13` invalid candle dari `66` sampel atau sekitar `19.70%`, meskipun tidak ditemukan kasus `pred_high < pred_low`. Hasil D1 mendukung pemilihan `FLF-BiLSTM` sebagai model utama pada kerangka waktu harian, sedangkan `ARIMA` tetap dipertahankan sebagai baseline statistik.
+Metrik `Akurasi Arah (DA)` pada D1 menunjukkan nilai tertinggi yang sama untuk `FLF-LSTM` dan `FLF-BiLSTM`, yaitu `51.66%`. Kesamaan ini menunjukkan bahwa keunggulan `FLF-BiLSTM` tidak terutama berasal dari kemampuan membaca arah body candle, melainkan dari penurunan error agregat dan peningkatan kesesuaian pola. Keterbatasan struktural `ARIMA` dari sisi candle coherence dibahas secara khusus pada Tabel 25, yaitu terdapat `13` invalid candle dari `66` sampel atau sekitar `19.70%`, meskipun tidak ditemukan kasus `pred_high < pred_low`. Hasil D1 mendukung pemilihan `FLF-BiLSTM` sebagai model utama pada kerangka waktu harian, sedangkan `ARIMA` tetap dipertahankan sebagai baseline statistik.
 
 ### I.8.2 Perbandingan Per Komponen OHLC D1
 
@@ -397,19 +393,19 @@ Visual D1 dibutuhkan untuk membaca hasil pada jumlah sampel yang lebih kecil. Ku
 
 Gambar yang disisipkan pada subbagian ini berasal dari laporan visual dan data prediksi eksperimen yang sudah dirapikan untuk kebutuhan naskah tesis.
 
-![Gambar 24. Kurva loss FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_loss.png)
+![Gambar 22. Kurva loss FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_loss.png)
 
-![Gambar 25. Kurva loss FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_loss.png)
+![Gambar 23. Kurva loss FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_loss.png)
 
-Gambar 24 dan Gambar 25 menunjukkan pola konvergensi yang serupa pada D1. Loss menurun tajam pada epoch awal dan kemudian cenderung stabil, sedangkan val_loss tidak menunjukkan pelebaran jarak yang ekstrem terhadap loss. Karena itu, keunggulan `FLF-BiLSTM` pada D1 lebih tepat ditafsirkan sebagai perbedaan kemampuan arsitektur dalam membaca pola candle harian, bukan sekadar akibat proses pelatihan yang tidak stabil pada model pembanding.
+Gambar 22 dan Gambar 23 menunjukkan pola konvergensi yang serupa pada D1. Loss menurun tajam pada epoch awal dan kemudian cenderung stabil, sedangkan val_loss tidak menunjukkan pelebaran jarak yang ekstrem terhadap loss. Karena itu, keunggulan `FLF-BiLSTM` pada D1 lebih tepat ditafsirkan sebagai perbedaan kemampuan arsitektur dalam membaca pola candle harian, bukan sekadar akibat proses pelatihan yang tidak stabil pada model pembanding.
 
-![Gambar 26. Aktual vs prediksi OHLC FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_ohlc.png)
+![Gambar 24. Aktual vs prediksi OHLC FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_ohlc.png)
 
-![Gambar 27. Aktual vs prediksi OHLC FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_ohlc.png)
+![Gambar 25. Aktual vs prediksi OHLC FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_ohlc.png)
 
-![Gambar 28. Aktual vs prediksi OHLC ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_ohlc_actual_pred.png)
+![Gambar 26. Aktual vs prediksi OHLC ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_ohlc_actual_pred.png)
 
-Gambar 26 sampai Gambar 28 memperlihatkan kesesuaian aktual dan prediksi pada komponen `Open`, `High`, `Low`, dan `Close`. Visual ini ditafsirkan bersama ukuran sampel. Pada D1, satu fold uji hanya memuat sekitar 21 sampai 23 candle, sehingga satu atau dua candle ekstrem dapat memengaruhi kesan visual dan nilai metrik.
+Gambar 24 sampai Gambar 26 memperlihatkan kesesuaian aktual dan prediksi pada komponen `Open`, `High`, `Low`, dan `Close`. Visual ini ditafsirkan bersama ukuran sampel. Pada D1, satu fold uji hanya memuat sekitar 21 sampai 23 candle, sehingga satu atau dua candle ekstrem dapat memengaruhi kesan visual dan nilai metrik.
 
 ### I.8.5 MAE AVG terhadap ATR12 D1
 
@@ -423,33 +419,33 @@ Gambar 26 sampai Gambar 28 memperlihatkan kesesuaian aktual dan prediksi pada ko
 
 `FLF-BiLSTM` merupakan model paling hemat error terhadap volatilitas D1. Rasio `MAE AVG / ATR12` sebesar `32.26%` menunjukkan bahwa rata-rata error model berada jauh di bawah volatilitas harian. Selain itu, seluruh titik prediksi `FLF-BiLSTM` memiliki `Average Absolute Error` di bawah ATR12.
 
-Rangkaian Gambar 29 sampai Gambar 37 menampilkan ringkasan MAE/ATR, overlay candle aktual-prediksi, dan grafik `Error AVG per Candle vs ATR` untuk tiga model pada D1. Karena jumlah sampel D1 hanya `66` candle pada fold evaluasi akhir, grafik ini penting agar kesimpulan tidak bertumpu hanya pada angka rata-rata.
+Rangkaian Gambar 27 sampai Gambar 35 digunakan sebagai pelengkap visual untuk pembacaan MAE terhadap ATR12 pada D1. Uraian panel MAE/ATR bertumpu pada tabel agregat, yaitu `MAE AVG`, rerata `ATR12`, rasio `MAE AVG / ATR12`, serta proporsi `Error AVG` terhadap `ATR12`. Karena jumlah sampel D1 hanya `66` candle pada fold evaluasi akhir, angka agregat ini tetap dibaca bersama audit per-candle pada bagian berikutnya.
 
-![Gambar 29. MAE/ATR FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_mae_atr.png)
+![Gambar 27. MAE/ATR FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_mae_atr.png)
 
-Gambar 29 menunjukkan bahwa `FLF-LSTM` pada D1 juga mengalami underreaction pada candle ekstrem. Pada indeks gabungan `19` tanggal `2025-07-29`, error rata-rata mencapai sekitar `110.50` pips; candle aktual memiliki range `80.3` pips dan body `44.8` pips, sedangkan prediksi membentuk range `60.0` pips dan body `15.9` pips. Pada indeks gabungan `22` tanggal `2025-08-01`, error rata-rata sekitar `83.70` pips terjadi pada candle aktual dengan range `205.4` pips dan body `170.4` pips, sementara prediksi hanya membentuk range `85.2` pips dan body `19.2` pips. Pola ini menunjukkan bahwa error D1 berasal bukan semata dari pergeseran level harga, melainkan juga dari kegagalan menangkap pelebaran body candle secara memadai.
+Pada panel MAE/ATR `FLF-LSTM` D1, tabel agregat menunjukkan `MAE AVG` sebesar `32.3139` pips, rerata `ATR12` sebesar `81.2892` pips, rasio `MAE AVG / ATR12` sebesar `39.75%`, dan `98.55%` titik error berada di bawah `ATR12`. Hasil ini menunjukkan bahwa `FLF-LSTM` masih kompetitif terhadap volatilitas D1, tetapi belum menjadi model utama.
 
-![Gambar 30. Overlay candle aktual-prediksi FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_candle_overlay.png)
+![Gambar 28. Overlay candle aktual-prediksi FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_candle_overlay.png)
 
-![Gambar 31. Error AVG per candle vs ATR FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_error_avg_atr.png)
+![Gambar 29. Error AVG per candle vs ATR FLF-LSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_lstm_error_avg_atr.png)
 
-![Gambar 32. MAE/ATR FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_mae_atr.png)
+![Gambar 30. MAE/ATR FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_mae_atr.png)
 
-Gambar 32 memperlihatkan bahwa `FLF-BiLSTM` tetap memiliki catatan outlier meskipun menjadi model terbaik pada D1. Pada indeks gabungan `22` tanggal `2025-08-01`, error rata-rata sekitar `81.56` pips muncul ketika candle aktual memiliki range `205.4` pips dan body `170.4` pips, sedangkan prediksi hanya membentuk range `93.7` pips dan body `9.2` pips. Pada indeks gabungan `18` tanggal `2025-07-28`, error rata-rata sekitar `77.56` pips terjadi ketika candle aktual memiliki range `185.1` pips dan body `167.8` pips, sedangkan prediksi membentuk range `85.0` pips dan body `12.1` pips. Artinya, keunggulan agregat `FLF-BiLSTM` tidak menghilangkan risiko underreaction terhadap candle harian yang sangat ekspansif.
+Pada panel MAE/ATR `FLF-BiLSTM` D1, tabel agregat menunjukkan `MAE AVG` sebesar `26.2271` pips, rerata `ATR12` sebesar `81.2892` pips, rasio `MAE AVG / ATR12` sebesar `32.26%`, dan seluruh titik error berada di bawah `ATR12`. Nilai ini menjelaskan mengapa `FLF-BiLSTM` menjadi model utama pada D1: error absolut dan error relatif terhadap volatilitas sama-sama paling rendah.
 
-![Gambar 33. Overlay candle aktual-prediksi FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_candle_overlay.png)
+![Gambar 31. Overlay candle aktual-prediksi FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_candle_overlay.png)
 
-![Gambar 34. Error AVG per candle vs ATR FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_error_avg_atr.png)
+![Gambar 32. Error AVG per candle vs ATR FLF-BiLSTM D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_bilstm_error_avg_atr.png)
 
-![Gambar 35. MAE/ATR ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_mae_atr.png)
+![Gambar 33. MAE/ATR ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_mae_atr.png)
 
-Gambar 35 menunjukkan bahwa masalah candle coherence pada `ARIMA` juga muncul pada D1. Tidak terdapat kasus `pred_high < pred_low`, tetapi terdapat `13` invalid candle dari `66` sampel, atau sekitar `19.70%`. Invalid candle muncul karena `pred_open` atau `pred_close` berada di luar rentang `[pred_low, pred_high]`. Keterbatasan struktural ARIMA bersifat konsisten pada dua kerangka waktu: model dapat menjadi baseline level harga, tetapi tidak menjamin bentuk candle prediksi yang koheren.
+Pada panel MAE/ATR `ARIMA` D1, tabel agregat menunjukkan `MAE AVG` sebesar `37.6320` pips, rerata `ATR12` sebesar `81.2892` pips, rasio `MAE AVG / ATR12` sebesar `46.29%`, dan `98.55%` titik error berada di bawah `ATR12`. Walaupun sebagian besar error masih berada di bawah `ATR12`, nilai MAE dan rasio error ARIMA tetap lebih tinggi daripada dua model FLF.
 
-![Gambar 36. Overlay candle aktual-prediksi ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_candle_overlay.png)
+![Gambar 34. Overlay candle aktual-prediksi ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_candle_overlay.png)
 
-![Gambar 37. Error AVG per candle vs ATR ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_error_avg_atr.png)
+![Gambar 35. Error AVG per candle vs ATR ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_error_avg_atr.png)
 
-Pada D1, overlay candle memperlihatkan bahwa `FLF-BiLSTM` lebih kuat secara agregat, tetapi tetap mengalami pelebaran error pada beberapa candle ekspansif di fold `19`. Rincian pada Gambar 29 dan Gambar 32 menunjukkan bahwa model FLF cenderung membentuk candle prediksi dengan range dan body yang lebih kecil daripada candle aktual ketika pasar bergerak impulsif. Performa D1 karenanya perlu dianalisis dari dua sisi: `FLF-BiLSTM` unggul secara agregat, tetapi risiko underreaction pada shock candle tetap menjadi catatan interpretatif.
+Pada audit per-candle D1, model FLF tetap mengalami pelebaran error pada beberapa candle ekspansif di fold `19`. `FLF-LSTM` memiliki outlier pada indeks gabungan `19` dan `22`, sedangkan `FLF-BiLSTM` memiliki outlier pada indeks gabungan `22` dan `18`. Pada titik-titik tersebut, model cenderung membentuk candle prediksi dengan range dan body yang lebih kecil daripada candle aktual ketika pasar bergerak impulsif. Performa D1 karenanya perlu dianalisis dari dua sisi: `FLF-BiLSTM` unggul secara agregat, tetapi risiko underreaction pada shock candle tetap menjadi catatan interpretatif.
 
 Temuan D1 ini penting karena `FLF-BiLSTM` tetap menjadi model terbaik walaupun terdapat shock candle. Seluruh titik `Error AVG` FLF-BiLSTM masih berada di bawah ATR12 pada ringkasan agregat, sedangkan `FLF-LSTM` dan `ARIMA` masing-masing memiliki `1.45%` titik di atas ATR12. Keunggulan D1 berasal dari nilai MAE rata-rata dan kestabilan error relatif terhadap volatilitas harian.
 
@@ -482,9 +478,9 @@ Pada D1, seluruh p-value Ljung-Box lag 10 dan lag 20 berada di atas `0.05`. Arti
 
 Ringkasan diagnostik residual D1 disusun dari residual pada fold evaluasi akhir dan divalidasi terhadap metrik utama ARIMA. Validasi ini memastikan bahwa nilai residual yang dianalisis konsisten dengan hasil perbandingan model.
 
-![Gambar 38. Diagnostik residual ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_residual.png)
+![Gambar 36. Diagnostik residual ARIMA D1](../03_tabel_gambar/assets_bagian_i_tvt_v02/d1_arima_residual.png)
 
-Gambar 38 menunjukkan bahwa residual ARIMA D1 tidak memperlihatkan autokorelasi yang kuat pada gabungan fold evaluasi akhir. Hal ini sejalan dengan p-value Ljung-Box pada Tabel 26 yang berada di atas ambang signifikansi untuk seluruh komponen. Meskipun demikian, simpangan residual tetap besar karena skala pergerakan D1 lebih lebar dan jumlah sampel lebih kecil. Oleh karena itu, diagnostik residual D1 mendukung penggunaan ARIMA sebagai baseline statistik, tetapi tidak mengubah kesimpulan bahwa model FLF lebih unggul pada akurasi agregat.
+Tabel 26 menjadi dasar pembacaan diagnostik residual D1, sedangkan Gambar 36 memperlihatkan pola visualnya. Nilai p-value Ljung-Box berada di atas ambang signifikansi untuk seluruh komponen, sehingga residual ARIMA D1 tidak memperlihatkan autokorelasi yang kuat pada gabungan fold evaluasi akhir. Meskipun demikian, simpangan residual tetap besar karena skala pergerakan D1 lebih lebar dan jumlah sampel lebih kecil. Oleh karena itu, diagnostik residual D1 mendukung penggunaan ARIMA sebagai baseline statistik, tetapi tidak mengubah kesimpulan bahwa model FLF lebih unggul pada akurasi agregat.
 
 ### I.8.8 Kesimpulan D1
 
@@ -624,14 +620,14 @@ Seluruh eksperimen utama menghasilkan luaran yang dapat ditelusuri ulang. Dalam 
 
 | Kategori | H4 | D1 |
 | --- | --- | --- |
-| Ringkasan perbandingan model | Tersedia pada Tabel 15 dan Gambar 7 | Tersedia pada Tabel 21 dan Gambar 23 |
+| Ringkasan perbandingan model | Tabel 15 dan Lampiran Gambar L-1 | Tabel 21 dan Lampiran Gambar L-2 |
 | Metrik per komponen OHLC | Tersedia pada Tabel 16 | Tersedia pada Tabel 22 |
 | Model unggul per fold | Tersedia pada Tabel 17 | Tersedia pada Tabel 23 |
-| Relasi MAE terhadap ATR12 | Tersedia pada Tabel 18 dan Gambar 13-21 | Tersedia pada Tabel 24 dan Gambar 29-37 |
+| Relasi MAE terhadap ATR12 | Tersedia pada Tabel 18 dan Gambar 12-20 | Tersedia pada Tabel 24 dan Gambar 27-35 |
 | Audit candle coherence ARIMA | Tersedia pada Tabel 19 | Tersedia pada Tabel 25 |
-| Diagnostik residual ARIMA | Tersedia pada Tabel 20 dan Gambar 22 | Tersedia pada Tabel 26 dan Gambar 38 |
-| Konvergensi model deep learning | Tersedia pada Gambar 8-9 | Tersedia pada Gambar 24-25 |
-| Visual aktual-prediksi | Tersedia pada Gambar 10-12 | Tersedia pada Gambar 26-28 |
+| Diagnostik residual ARIMA | Tersedia pada Tabel 20 dan Gambar 21 | Tersedia pada Tabel 26 dan Gambar 36 |
+| Konvergensi model deep learning | Tersedia pada Gambar 7-8 | Tersedia pada Gambar 22-23 |
+| Visual aktual-prediksi | Tersedia pada Gambar 9-11 | Tersedia pada Gambar 24-26 |
 
 Catatan eksekusi dan ringkasan teknis disimpan di luar naskah sebagai bahan audit internal. Pada laporan tesis, informasi tersebut cukup dirujuk melalui topik evaluasi, tabel, dan gambar yang relevan.
 
