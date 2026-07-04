@@ -31,6 +31,19 @@ Alasan:
 | `results/EURUSD_H4_clean.csv` | Data bersih H4 untuk pipeline dan ARIMA. |
 | `results/EURUSD_D1_clean.csv` | Data bersih D1 untuk pipeline dan ARIMA. |
 
+### Data preparation dan EDA
+
+Bagian ini wajib dibawa agar jejak penyiapan data, pemeriksaan awal data, dan dasar kelayakan data tidak terputus dari eksperimen TVT v02.
+
+| Path | Files | Size | Keterangan |
+| --- | ---: | ---: | --- |
+| `data_prep_eurusd.py` | 1 | <0.01 MB | Script penyiapan data EUR/USD. |
+| `data_prep_report.py` | 1 | <0.01 MB | Script/report pendukung data preparation. |
+| `results/data_prep_report.html` | 1 | kecil | Report HTML data preparation, jika tersedia saat copy. |
+| `EDA` | 27 | 1.90 MB | EDA H4 dan D1, termasuk ringkasan stationarity, draft DOCX, dan aset gambar. |
+| `bukuThesis/bahan/laporan_penyiapan_dataset_dan_split_data_tvt_v02.md` | 1 | 0.01 MB | Narasi penyiapan dataset dan split TVT v02. |
+| `bukuThesis/bahan/laporan_penyiapan_dataset_dan_split_data_tvt_v02.docx` | 1 | ada di `bukuThesis/bahan` | Versi DOCX laporan penyiapan dataset. |
+
 ### Source code dan runner yang terkait TVT v02
 
 | Path | Keterangan |
@@ -47,6 +60,23 @@ Alasan:
 | `scripts/convert_tvt_v02_html_to_pdf.py` | Konversi HTML TVT v02 ke PDF. |
 | `scripts/run_tvt_v02_html_pdf_conversion.sh` | Wrapper konversi HTML ke PDF. |
 | `scripts/status_tvt_v02.sh` | Pemeriksaan status run TVT v02. |
+
+### Hyperparameter optimization
+
+Bagian optimasi hyperparameter juga wajib dibawa karena menjelaskan asal konfigurasi final yang dipakai pada evaluasi fold 19-21.
+
+| Path | Keterangan |
+| --- | --- |
+| `hp_report.py` | Generator report hyperparameter lama/pendukung. |
+| `hp_summary_generator.py` | Generator ringkasan hyperparameter. |
+| `pipeline_summary_generator.py` | Generator ringkasan pipeline tuning. |
+| `bukuThesis/bahan/laporan_desain_grid_optimasi_hyperparameter_tvt_v02.md` | Narasi desain grid optimasi hyperparameter TVT v02. |
+| `bukuThesis/bahan/laporan_desain_grid_optimasi_hyperparameter_tvt_v02.docx` | Versi DOCX laporan desain grid optimasi hyperparameter. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/01_bahan_tvt_v02/laporan_desain_grid_optimasi_hyperparameter_tvt_v02.md` | Salinan bahan TVT v02 di struktur penyusunan tesis. |
+| `FLF_LSTM/results/tvt_v02/lstm_pipeline_h4_tuning_last6` | Hasil tuning H4 FLF-LSTM fold 13-18. |
+| `FLF_LSTM/results/tvt_v02/d1_ohlc/lstm_pipeline_d1_tuning_last6` | Hasil tuning D1 FLF-LSTM fold 13-18. |
+| `FLF_BILSTM/results/tvt_v02/bilstm_pipeline_h4_tuning_last6` | Hasil tuning H4 FLF-BiLSTM fold 13-18. |
+| `FLF_BILSTM/results/tvt_v02/d1_ohlc/bilstm_pipeline_d1_tuning_last6` | Hasil tuning D1 FLF-BiLSTM fold 13-18. |
 
 ### Model dan konfigurasi
 
@@ -95,7 +125,7 @@ Minimal yang wajib ikut jika ingin tetap ramping:
 | `bukuThesis/metodologi` | 6 | 0.10 MB | Gambar dan generator metodologi TVT v02. |
 | `Presentation/generated_assets_tvtv02_visuals` | 14 | 2.42 MB | Aset visual presentasi TVT v02. |
 
-Paket aktif ini berukuran sekitar 468.94 MB, belum termasuk source code non-result dan seluruh folder `bukuThesis` jika dibawa penuh.
+Paket aktif ini berukuran sekitar 470.84 MB setelah `EDA` ikut dibawa, belum termasuk source code non-result dan seluruh folder `bukuThesis` jika dibawa penuh.
 
 ## Paket Opsional
 
@@ -145,7 +175,6 @@ Folder berikut bukan paket aktif TVT v02, tetapi bisa berisi kode lama, dataset,
 | `Bilstm2candle` | Eksperimen BiLSTM/candle lama; perlu review. |
 | `risetBiLstmPy` | Kode/prototipe lama; perlu review. |
 | `EU5` | Kemungkinan data/eksperimen lama; perlu review. |
-| `EDA` | Analisis eksplorasi; opsional tetapi sering berguna untuk audit data. |
 | `experiments` | Saat dicek mayoritas kecil/pycache, tetapi tetap review sebelum dihapus. |
 
 ## Skema Eksekusi yang Disarankan
