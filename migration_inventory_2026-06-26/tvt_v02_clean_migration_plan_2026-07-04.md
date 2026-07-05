@@ -10,7 +10,7 @@ Lebih aman membuat folder kerja baru, bukan menghapus folder lama satu per satu.
 
 Target yang disarankan:
 
-`D:\coding3\riseteu_tvt_v02_clean`
+`D:\coding3\riseteu_tvt02`
 
 Alasan:
 
@@ -125,6 +125,32 @@ Minimal yang wajib ikut jika ingin tetap ramping:
 | `bukuThesis/metodologi` | 6 | 0.10 MB | Gambar dan generator metodologi TVT v02. |
 | `Presentation/generated_assets_tvtv02_visuals` | 14 | 2.42 MB | Aset visual presentasi TVT v02. |
 
+File laporan yang dikerjakan dan sebagian diedit manual pada 30 Juni sampai 1 Juli 2026 wajib ikut. Walaupun seluruh folder `bukuThesis/penyusunan_buku_tesis_tvt_v02` sudah masuk paket wajib, daftar berikut perlu dipakai sebagai checklist khusus sebelum repo lama ditinggalkan.
+
+| Path | Keterangan |
+| --- | --- |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01_revisi_uraian_mae_atr.docx` | Bab I aktif; ada edit manual gambar, tabel, spasi, dan uraian. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01.md` | Sumber teks Bab I yang sudah diselaraskan. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Progres1_bab_progress_J__skenario_pengujian_v05_equation_revisi.docx` | Bab J aktif. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/4 jadwal sd daftar pustaka.docx` | Jadwal sampai daftar pustaka aktif. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM.pptx` | PPTX aktif; ada edit manual ukuran objek, font, dan frame. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Lampiran_Bagian_I_Gambar_Ringkasan_Model_TVT_v02_landscape.docx` | Lampiran Bagian I aktif; sudah menggunakan versi terbaru dengan tabel stage tuning. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/skema_alur_analisis_bagian_i.pptx` | Sumber editable gambar alur analisis Bagian I. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/skema_alur_analisis_bagian_i.md` | Catatan gambar alur analisis Bagian I. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/diagram_alur_analisis_bagian_i.png` | Export gambar alur analisis Bagian I. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/diagram_alur_analisis_bagian_i.svg` | Export SVG gambar alur analisis Bagian I. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/terminologi_laporan_tesis.md` | Catatan terminologi ilmiah laporan. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/featureset.xlsx` | Catatan/daftar fitur. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/metodologi.png` | Aset metodologi. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/methos_english.png` | Aset metodologi/presentasi bahasa Inggris. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/potongan presentasi.pptx` | Potongan presentasi yang muncul dalam kerja 30 Juni. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/PPTX/Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM_revisi_tahap_selanjutnya.pptx` | Versi PPTX antara yang dibuat 30 Juni. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/_backup_docx` | Backup DOCX saat revisi manual/generator; wajib dibawa pada tahap copy awal. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/_backup_pptx` | Backup PPTX saat revisi manual/generator; wajib dibawa pada tahap copy awal. |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/_backup_images` | Backup gambar Bab I; wajib dibawa pada tahap copy awal. |
+
+Catatan setelah cleanup lokal: subfolder `LapPdfV1`, `LapPdfV2`, `LapPdfV3`, dan PDF hasil export tidak dipertahankan di folder bersih. PDF akan dibuat ulang secara manual dari DOCX/PPTX aktif bila diperlukan.
+
 Paket aktif ini berukuran sekitar 470.84 MB setelah `EDA` ikut dibawa, belum termasuk source code non-result dan seluruh folder `bukuThesis` jika dibawa penuh.
 
 ## Paket Opsional
@@ -182,7 +208,7 @@ Folder berikut bukan paket aktif TVT v02, tetapi bisa berisi kode lama, dataset,
 Tahap 1: buat folder baru.
 
 ```powershell
-New-Item -ItemType Directory -Path "D:\coding3\riseteu_tvt_v02_clean"
+New-Item -ItemType Directory -Path "D:\coding3\riseteu_tvt02"
 ```
 
 Tahap 2: salin paket wajib ke folder baru. Gunakan `robocopy` agar struktur folder tetap rapi.

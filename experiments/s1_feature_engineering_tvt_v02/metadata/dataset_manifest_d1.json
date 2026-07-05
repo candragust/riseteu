@@ -1,0 +1,33 @@
+{
+  "profile": "d1",
+  "scenario": "S1",
+  "source_data": "D:\\coding3\\riseteu_tvt02\\EURUSD_D1_25Oct17.csv",
+  "source_rows": 2023,
+  "feature_rows": 1990,
+  "dropped_warmup_rows": 33,
+  "feature_path": "D:\\coding3\\riseteu_tvt02\\experiments\\s1_feature_engineering_tvt_v02\\data\\features\\d1\\eurusd_d1_s1_features.csv",
+  "first_datetime": "2018-02-16 00:00:00",
+  "last_datetime": "2025-10-16 00:00:00",
+  "base_columns": [
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "feature_columns": [
+    "RSI_14",
+    "MACD_line",
+    "MACD_signal",
+    "MACD_hist",
+    "range",
+    "body",
+    "signed_body",
+    "upper_shadow",
+    "lower_shadow",
+    "return_1",
+    "log_return",
+    "true_range",
+    "ATR_14"
+  ],
+  "fold_count": 21
+}

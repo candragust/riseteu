@@ -3,6 +3,7 @@ import html
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,14 @@ def order_to_text(value) -> str:
         return "-"
     if isinstance(value, (list, tuple)) and len(value) == 3:
         return f"({value[0]},{value[1]},{value[2]})"
+    return html.escape(str(value))
+
+
+def order_to_model_text(value) -> str:
+    if value is None:
+        return "-"
+    if isinstance(value, (list, tuple)) and len(value) == 3:
+        return f"ARIMA({value[0]},{value[1]},{value[2]})"
     return html.escape(str(value))
 
 
@@ -613,13 +622,80 @@ def load_fold_score(summary_path: Path) -> tuple[int | None, float | None]:
     return fold, score
 
 
+def build_order_note(summary_paths: list[Path]) -> str:
+    if not summary_paths:
+        return ""
+
+    target_labels = {
+        "open": "Open",
+        "high": "High",
+        "low": "Low",
+        "close": "Close",
+    }
+    target_orders: dict[str, Counter] = {name: Counter() for name in target_labels}
+    metric_values = []
+    candidate_counts = []
+
+    for summary_path in summary_paths:
+        summary = read_summary(summary_path)
+        for target in target_labels:
+            meta = summary.get("targets", {}).get(target, {})
+            selected = meta.get("selected_order")
+            if isinstance(selected, list):
+                selected = tuple(selected)
+            if selected:
+                target_orders[target][selected] += 1
+            search = meta.get("search") or {}
+            if search.get("selection_metric"):
+                metric_values.append(str(search["selection_metric"]).upper())
+            if search.get("candidate_count"):
+                candidate_counts.append(int(search["candidate_count"]))
+
+    grouped: dict[tuple, list[str]] = {}
+    detail_parts = []
+    total_folds = len(summary_paths)
+    for target, counter in target_orders.items():
+        if not counter:
+            continue
+        order, count = counter.most_common(1)[0]
+        if count == total_folds:
+            grouped.setdefault(order, []).append(target_labels[target])
+        else:
+            detail_parts.append(
+                f"{target_labels[target]}={order_to_model_text(order)} ({count}/{total_folds} fold dominan)"
+            )
+
+    for order, labels in grouped.items():
+        detail_parts.append(f"{'/'.join(labels)}={order_to_model_text(order)}")
+
+    if not detail_parts:
+        return ""
+
+    metric = metric_values[0] if metric_values else "AIC"
+    candidate_text = ""
+    if candidate_counts:
+        candidate_text = (
+            f" Grid kandidat: p=[0,1,2], d=[0,1], q=[0,1,2] "
+            f"({max(candidate_counts)} kandidat per komponen OHLC)."
+        )
+
+    return (
+        "<div class='order-note'>"
+        f"<strong>Orde ARIMA terpilih ({html.escape(metric)}):</strong> "
+        f"{html.escape('; '.join(detail_parts))}."
+        f"{html.escape(candidate_text)}"
+        "</div>"
+    )
+
+
 def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
     sections = []
     globber = result_dir.rglob if recursive else result_dir.glob
     for schedule_path in sorted(globber("rolling_fixed_summary.csv")):
         run_dir = schedule_path.parent
+        summary_paths = sorted(run_dir.glob("fold*_summary.json"))
         fold_rows = []
-        for summary_path in sorted(run_dir.glob("fold*_summary.json")):
+        for summary_path in summary_paths:
             fold, score = load_fold_score(summary_path)
             row = {
                 "fold": fold,
@@ -689,6 +765,7 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
                 f"<div class='summary-pill'>Mean DA body: {format_float(merged['da_body_pct'].mean(), 2)}%</div>"
                 if "da_body_pct" in merged.columns else ""
             )
+            + build_order_note(summary_paths)
             + f"{svg_bar_chart(score_series, 'MAE Avg per Fold (pips)', color='#0f766e') if score_series else ''}"
             + f"{merged[metric_cols].to_html(index=False, float_format=lambda x: f'{x:.4f}', classes='data-table')}"
             + "</section>"
@@ -750,6 +827,7 @@ section.run { background: #fff; border: 1px solid #dbe4ee; border-radius: 6px; p
 .data-table th, .data-table td { border: 1px solid #dbe4ee; padding: 7px 9px; }
 .data-table th { background: #e2e8f0; }
 .source-box { border: 1px solid #dbe4ee; border-radius: 6px; padding: 12px; background: #f8fafc; }
+.order-note { margin: 2px 0 14px; padding: 10px 12px; border-left: 4px solid #2563eb; background: #f8fafc; color: #334155; line-height: 1.45; }
 .chart-block { margin: 12px 0 18px; }
 .chart-title { font-weight: 600; margin: 0 0 8px; }
 .chart { width: 100%; height: auto; border: 1px solid #dbe4ee; border-radius: 6px; background: #fff; }

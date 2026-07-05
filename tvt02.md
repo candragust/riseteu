@@ -44,7 +44,7 @@ Status ini mencatat artefak kerja terakhir setelah revisi Bab I, Bab J, lampiran
 | Bab J progres dan feature engineering | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Progres1_bab_progress_J__skenario_pengujian_v05_equation_revisi.docx` | Memperluas dasar feature engineering dan skenario S1. |
 | Jadwal sampai daftar pustaka | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/4 jadwal sd daftar pustaka.docx` | Nomor halaman diselaraskan setelah perubahan Bab I dan Bab J. |
 | Presentasi progres | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM.pptx` | Slide validasi sudah dikoreksi menjadi H4 `71m train, 1m val, 1m test` dan D1 `69m train, 3m val, 1m test`. |
-| PDF gabungan kerja | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/V4_1225800007_candra_ProgT1_All.pdf` | PDF kompilasi kerja terbaru yang tersimpan di folder draft. |
+| PDF gabungan kerja | diproses manual dari DOCX/PPTX aktif | PDF tidak dipertahankan di folder bersih setelah cleanup lokal. |
 
 Nomor halaman dan nomor objek laporan terbaru:
 

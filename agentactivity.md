@@ -537,3 +537,9 @@ scripts/status_tvt_v02.sh
 - 2026-06-30 11:51:32 | [PDF 38/38] START FLF_LSTM/results/tvt_v02/lstm_pipeline_h4_tuning_last6/eurusd_lstm_pipeline_tvt_summary.html
 - 2026-06-30 11:51:34 | [PDF 38/38] OK FLF_LSTM/results/tvt_v02/lstm_pipeline_h4_tuning_last6/eurusd_lstm_pipeline_tvt_summary.html pages=3 bytes=213711
 - 2026-06-30 11:51:34 | [DONE] TVT v02 HTML to PDF ok_or_skipped=38 failed=0 manifest=D:\coding3\riseteu\bukuThesis\penyusunan_buku_tesis_tvt_v02\04_lampiran_artefak\pdf_tvt_v02\pdf_manifest.csv
+- 2026-07-05 08:36:50 | [START] TVT v02 HTML to PDF files=2 output=D:\coding3\riseteu_tvt02\bukuThesis\penyusunan_buku_tesis_tvt_v02\04_lampiran_artefak\pdf_tvt_v02
+- 2026-07-05 08:36:50 | [PDF 1/2] START Arima/result/tvt_v02/d1_evaluation_last3/index.html
+- 2026-07-05 08:36:53 | [PDF 1/2] OK Arima/result/tvt_v02/d1_evaluation_last3/index.html pages=8 bytes=457529
+- 2026-07-05 08:36:53 | [PDF 2/2] START Arima/result/tvt_v02/h4_evaluation_last3/index.html
+- 2026-07-05 08:36:56 | [PDF 2/2] OK Arima/result/tvt_v02/h4_evaluation_last3/index.html pages=8 bytes=1380573
+- 2026-07-05 08:36:56 | [DONE] TVT v02 HTML to PDF ok_or_skipped=2 failed=0 manifest=D:\coding3\riseteu_tvt02\bukuThesis\penyusunan_buku_tesis_tvt_v02\04_lampiran_artefak\pdf_tvt_v02\pdf_manifest.csv
