@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,12 L12,6 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .title { font: 700 24px 'Times New Roman', serif; fill: #111827; }
+      .label { font: 700 17px 'Times New Roman', serif; fill: #111827; }
+      .text { font: 15px 'Times New Roman', serif; fill: #1f2937; }
+      .note { font: italic 14px 'Times New Roman', serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <text x="40" y="38" class="title">Arsitektur FLF-LSTM untuk Prediksi OHLC EUR/USD</text>
+
+  <rect x="40" y="105" width="180" height="92" rx="10" ry="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="130" y="135" text-anchor="middle" class="label">Input Sequence</text>
+  <text x="130" y="158" text-anchor="middle" class="text">Urutan candle historis</text>
+  <text x="130" y="180" text-anchor="middle" class="text">bentuk (w, 4)</text>
+
+  <line x1="220" y1="151" x2="295" y2="151" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="78" width="235" height="145" rx="12" ry="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="417" y="112" text-anchor="middle" class="label">LSTM Layer</text>
+  <text x="417" y="138" text-anchor="middle" class="text">Representasi sekuens satu arah</text>
+  <text x="417" y="161" text-anchor="middle" class="text">jumlah unit = u</text>
+  <text x="417" y="184" text-anchor="middle" class="text">activation = ReLU</text>
+  <text x="417" y="207" text-anchor="middle" class="text">recurrent activation = sigmoid</text>
+
+  <line x1="535" y1="151" x2="610" y2="151" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="615" y="105" width="150" height="92" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="690" y="138" text-anchor="middle" class="label">Dense Layer</text>
+  <text x="690" y="162" text-anchor="middle" class="text">4 neuron linear</text>
+  <text x="690" y="184" text-anchor="middle" class="text">(Open, High, Low, Close)</text>
+
+  <line x1="765" y1="151" x2="840" y2="151" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="845" y="105" width="95" height="92" rx="10" ry="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="892" y="140" text-anchor="middle" class="label">Output</text>
+  <text x="892" y="165" text-anchor="middle" class="text">Prediksi</text>
+  <text x="892" y="187" text-anchor="middle" class="text">OHLC</text>
+
+  <text x="490" y="272" text-anchor="middle" class="note">
+    Model memetakan urutan OHLC historis menjadi satu vektor prediksi candle berikutnya dan dioptimasi dengan Forex Loss Function (FLF).
+  </text>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "profile": "h4",
+  "scenario": "S1",
+  "fold": 5,
+  "train_core_start": "2018-05-02 00:00:00",
+  "train_core_end": "2024-04-01 20:00:00",
+  "validation_start": "2024-04-02 00:00:00",
+  "validation_end": "2024-05-01 20:00:00",
+  "test_start": "2024-05-02 00:00:00",
+  "test_end": "2024-05-31 20:00:00",
+  "train_core_samples": 9210,
+  "validation_samples": 132,
+  "test_samples": 132,
+  "combined_samples": 9474,
+  "base_columns": [
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "feature_columns": [
+    "RSI_14",
+    "MACD_line",
+    "MACD_signal",
+    "MACD_hist",
+    "range",
+    "body",
+    "signed_body",
+    "upper_shadow",
+    "lower_shadow",
+    "return_1",
+    "log_return",
+    "true_range",
+    "ATR_14"
+  ]
+}

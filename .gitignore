@@ -1,1 +1,6 @@
 ref paper sciencedir/
+__pycache__/
+*.pyc
+**/_backup_docx/
+**/_backup_images/
+**/_backup_pptx/

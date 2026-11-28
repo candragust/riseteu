@@ -110,13 +110,37 @@ def compute_mae_pips(df_preds: pd.DataFrame):
     }
 
 
-def squared_corr(y_true, y_pred):
+def r2_score(y_true, y_pred):
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
-    if len(y_true) == 0 or np.std(y_true) == 0.0 or np.std(y_pred) == 0.0:
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
         return float("nan")
-    r = np.corrcoef(y_true, y_pred)[0, 1]
-    return float(r**2)
+    y_true_centered = y_true - np.mean(y_true)
+    y_pred_centered = y_pred - np.mean(y_pred)
+    denom = float(np.sqrt(np.sum(y_true_centered ** 2) * np.sum(y_pred_centered ** 2)))
+    if denom == 0.0:
+        return float("nan")
+    corr = float(np.sum(y_true_centered * y_pred_centered) / denom)
+    corr = max(min(corr, 1.0), -1.0)
+    return float(corr ** 2)
+
+
+def r2_det_score(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
+        return float("nan")
+    ss_res = float(np.sum((y_true - y_pred) ** 2))
+    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if ss_tot == 0.0:
+        return float("nan")
+    return float(1.0 - ss_res / ss_tot)
 
 
 def directional_accuracy(true_open, true_close, pred_open, pred_close):
@@ -138,16 +162,29 @@ def nanmean(values):
 def compute_pattern_metrics(df_preds: pd.DataFrame):
     pred_values = df_preds[["pred_open", "pred_high", "pred_low", "pred_close"]].values
     true_values = df_preds[["true_open", "true_high", "true_low", "true_close"]].values
-    corr2 = [squared_corr(true_values[:, i], pred_values[:, i]) for i in range(4)]
+    r2 = [r2_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
+    r2_det = [r2_det_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
     true_dir = np.sign(df_preds["true_close"].to_numpy(dtype=float) - df_preds["true_open"].to_numpy(dtype=float))
     pred_dir = np.sign(df_preds["pred_close"].to_numpy(dtype=float) - df_preds["pred_open"].to_numpy(dtype=float))
     return {
-        "corr2_open": float(corr2[0]),
-        "corr2_high": float(corr2[1]),
-        "corr2_low": float(corr2[2]),
-        "corr2_close": float(corr2[3]),
-        "corr2_avg_ohlc": nanmean(corr2),
-        "corr2_avg_hlc": nanmean(corr2[1:]),
+        "r2_open": float(r2[0]),
+        "r2_high": float(r2[1]),
+        "r2_low": float(r2[2]),
+        "r2_close": float(r2[3]),
+        "r2_avg_ohlc": nanmean(r2),
+        "r2_avg_hlc": nanmean(r2[1:]),
+        "r2_corr_open": float(r2[0]),
+        "r2_corr_high": float(r2[1]),
+        "r2_corr_low": float(r2[2]),
+        "r2_corr_close": float(r2[3]),
+        "r2_corr_avg_ohlc": nanmean(r2),
+        "r2_corr_avg_hlc": nanmean(r2[1:]),
+        "r2_det_open": float(r2_det[0]),
+        "r2_det_high": float(r2_det[1]),
+        "r2_det_low": float(r2_det[2]),
+        "r2_det_close": float(r2_det[3]),
+        "r2_det_avg_ohlc": nanmean(r2_det),
+        "r2_det_avg_hlc": nanmean(r2_det[1:]),
         "da_body_pct": directional_accuracy(
             df_preds["true_open"],
             df_preds["true_close"],
@@ -524,7 +561,8 @@ def write_validation_html(folds: pd.DataFrame, out_path: Path, title: str, tail:
     title = normalize_tvt_title(title)
     overall_mean = float(folds["mae_avg_pips"].mean())
     overall_median = float(folds["mae_avg_pips"].median())
-    overall_corr2_hlc = float(folds["corr2_avg_hlc"].mean())
+    overall_r2_hlc = float(folds["r2_avg_hlc"].mean())
+    overall_r2_det_hlc = float(folds["r2_det_avg_hlc"].mean())
     overall_da = float(folds["da_body_pct"].mean())
     best = folds.loc[folds["mae_avg_pips"].idxmin()]
     worst = folds.loc[folds["mae_avg_pips"].idxmax()]
@@ -540,7 +578,8 @@ def write_validation_html(folds: pd.DataFrame, out_path: Path, title: str, tail:
         tail_note = (
             f"<p>Tail {tail} fold terakhir ({last_fold}): "
             f"MAE avg <strong>{tail_mae['mae_avg_pips']:.2f} pips</strong> | "
-            f"corr2 avg HLC <strong>{tail_pattern['corr2_avg_hlc']:.4f}</strong> | "
+            f"R^2_corr avg HLC <strong>{tail_pattern['r2_avg_hlc']:.4f}</strong> | "
+            f"R^2_det avg HLC <strong>{tail_pattern['r2_det_avg_hlc']:.4f}</strong> | "
             f"Directional Accuracy body <strong>{tail_pattern['da_body_pct']:.2f}%</strong></p>"
         )
     except Exception:
@@ -567,12 +606,18 @@ def write_validation_html(folds: pd.DataFrame, out_path: Path, title: str, tail:
         "mae_high_pips",
         "mae_low_pips",
         "mae_close_pips",
-        "corr2_avg_hlc",
-        "corr2_avg_ohlc",
-        "corr2_open",
-        "corr2_high",
-        "corr2_low",
-        "corr2_close",
+        "r2_avg_hlc",
+        "r2_avg_ohlc",
+        "r2_det_avg_hlc",
+        "r2_det_avg_ohlc",
+        "r2_open",
+        "r2_high",
+        "r2_low",
+        "r2_close",
+        "r2_det_open",
+        "r2_det_high",
+        "r2_det_low",
+        "r2_det_close",
         "da_body_pct",
         "true_bull",
         "true_bear",
@@ -588,15 +633,17 @@ def write_validation_html(folds: pd.DataFrame, out_path: Path, title: str, tail:
             "<p>"
             f"Rata-rata MAE avg: <strong>{overall_mean:.2f} pips</strong> | "
             f"Median: <strong>{overall_median:.2f} pips</strong> | "
-            f"Mean corr2 avg HLC: <strong>{overall_corr2_hlc:.4f}</strong> | "
+            f"Mean R^2_corr avg HLC: <strong>{overall_r2_hlc:.4f}</strong> | "
+            f"Mean R^2_det avg HLC: <strong>{overall_r2_det_hlc:.4f}</strong> | "
             f"Mean Directional Accuracy body: <strong>{overall_da:.2f}%</strong> | "
-            f"Fold terbaik: <strong>{int(best['fold'])}</strong> ({best['mae_avg_pips']:.2f} pips) | "
-            f"Fold terburuk: <strong>{int(worst['fold'])}</strong> ({worst['mae_avg_pips']:.2f} pips)"
+            f"Fold MAE terendah: <strong>{int(best['fold'])}</strong> ({best['mae_avg_pips']:.2f} pips) | "
+            f"Fold MAE tertinggi: <strong>{int(worst['fold'])}</strong> ({worst['mae_avg_pips']:.2f} pips)"
             "</p>"
         ),
         (
-            "<p class='note'>corr2 = kuadrat korelasi Pearson antara aktual dan prediksi. "
-            "Directional Accuracy body = persentase kecocokan tanda close-open antara candle aktual dan prediksi.</p>"
+            "<p class='note'>R^2_corr = corr(y, y_hat)^2. "
+            "R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2). "
+            "DA = kecocokan tanda close-open aktual dan prediksi.</p>"
         ),
         tail_note,
         "<h2>Ringkasan Metrik per Fold</h2>",

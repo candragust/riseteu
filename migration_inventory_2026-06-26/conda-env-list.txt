@@ -1,0 +1,10 @@
+﻿
+# conda environments:
+#
+base                 * C:\CONDA
+my-conda-env           C:\CONDA\envs\my-conda-env
+py312                  C:\CONDA\envs\py312
+python-3.6             C:\CONDA\envs\python-3.6
+                       C:\Program Files\Orange
+                       C:\ProgramData\miniforge3
+

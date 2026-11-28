@@ -1,0 +1,5 @@
+﻿C:\Users\Admin\AppData\Roaming\npm
++-- @openai/codex@0.128.0
++-- opencode-ai@1.15.0
+`-- playwright@1.59.1
+

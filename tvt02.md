@@ -8,11 +8,21 @@ Dokumen ini memetakan file terkait eksperimen `tvt_v02` dari proses split data, 
 
 - Timeframe: `H4` dan `D1`.
 - Model: `FLF-LSTM`, `FLF-BiLSTM`, dan baseline `ARIMA`.
+- Horizon prediksi: `1 candle OHLC ahead`.
 - Policy fold TVT v02:
   - total fold tersedia per timeframe: 21 fold.
   - tuning: fold `13-18`.
   - evaluasi final: fold `19-21`.
   - tuning dan evaluasi tidak overlap.
+- Split validasi/evaluasi yang dipakai pada laporan:
+  - H4: `71 bulan` train core, `1 bulan` validasi, `1 bulan` test.
+  - D1: `69 bulan` train core, `3 bulan` validasi, `1 bulan` test.
+  - Catatan: bukan `test 14 days-3 months`.
+- Metrik utama laporan:
+  - `MAE AVG` dan `MAE AVG HLC`.
+  - `R²_corr`: squared correlation, dihitung sebagai `corr(y, y_hat)^2`.
+  - `R²_det`: coefficient of determination, dihitung sebagai `1 - SSE/SST`.
+  - `Akurasi Arah (DA)`: metrik pendukung arah body candle, bukan dasar utama pemilihan model.
 - Result utama yang diminta:
   - `FLF_BILSTM/results/tvt_v02`
   - `FLF_LSTM/results/tvt_v02`
@@ -21,6 +31,29 @@ Dokumen ini memetakan file terkait eksperimen `tvt_v02` dari proses split data, 
   - `comparison/tvt_v02`
   - `results/splits/tvt_v02`
   - `bukuThesis/penyusunan_buku_tesis_tvt_v02`
+
+## Status Artefak Tesis dan Presentasi Terbaru
+
+Status ini mencatat artefak kerja terakhir setelah revisi Bab I, Bab J, lampiran, dan presentasi progres.
+
+| Kategori | File aktif | Catatan |
+| --- | --- | --- |
+| Bab I implementasi dan hasil | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01_revisi_uraian_mae_atr.docx` | Berisi pemisahan `R²_corr` dan `R²_det`, evaluasi `MAE OHLC`, DA, audit candle coherence, residual, MAE/ATR, dan sinkronisasi rujukan tabel/gambar. |
+| Sumber Bab I | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01.md` | Sumber teks yang diselaraskan dengan DOCX Bab I. |
+| Lampiran Bagian I | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Lampiran_Bagian_I_Gambar_Ringkasan_Model_TVT_v02_landscape.docx` | Layout landscape; memuat Lampiran Gambar L-1 sampai L-4 dan Lampiran Tabel L-5. |
+| Bab J progres dan feature engineering | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Progres1_bab_progress_J__skenario_pengujian_v05_equation_revisi.docx` | Memperluas dasar feature engineering dan skenario S1. |
+| Jadwal sampai daftar pustaka | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/4 jadwal sd daftar pustaka.docx` | Nomor halaman diselaraskan setelah perubahan Bab I dan Bab J. |
+| Presentasi progres | `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM.pptx` | Slide validasi sudah dikoreksi menjadi H4 `71m train, 1m val, 1m test` dan D1 `69m train, 3m val, 1m test`. |
+| PDF gabungan kerja | diproses manual dari DOCX/PPTX aktif | PDF tidak dipertahankan di folder bersih setelah cleanup lokal. |
+
+Nomor halaman dan nomor objek laporan terbaru:
+
+| File | Nomor halaman | Nomor tabel | Nomor gambar |
+| --- | --- | --- | --- |
+| Bab I implementasi dan hasil | mulai 33, selesai 87 | Tabel 8-31 | Gambar 6-36 |
+| Bab J progres dan feature engineering | mulai 88, selesai 94 | Tabel 32-37 | tidak ada gambar |
+| Jadwal sampai daftar pustaka | mulai 95, selesai 99 | Tabel 38-41 | tidak ada gambar |
+| Lampiran Bagian I | lampiran terpisah | Lampiran Tabel L-5 | Lampiran Gambar L-1 sampai L-4 |
 
 ## Alur Pemrosesan
 
@@ -38,6 +71,8 @@ Dokumen ini memetakan file terkait eksperimen `tvt_v02` dari proses split data, 
 | Report ARIMA | ARIMA result | `Arima/generate_arima_html_report.py`, `Arima/generate_tvt_v02_arima_residual_diagnostics.py` | `index.html`, `arima_residual_diagnostics_*.html` |
 | Perbandingan model | result LSTM, BiLSTM, ARIMA | `compare_models_h4_tvt_v02_last3_v01.py` | `comparison/tvt_v02/{h4,d1}` |
 | Konversi PDF | semua HTML berisi `tvt_v02` | `scripts/convert_tvt_v02_html_to_pdf.py` | `bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02` |
+| Penyusunan Bab I | metrik, CSV, HTML, PNG hasil evaluasi | `bukuThesis/build_chapter_docx.py` | DOCX Bab I dan lampiran visual/tabel |
+| Presentasi progres | hasil Bab I dan Bab J | penyuntingan PPTX manual + aset visual | `Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM.pptx` |
 
 ## Data dan Split
 
@@ -192,14 +227,14 @@ Root: `comparison/tvt_v02`
 
 Ringkasan metrik evaluasi fold 19-21:
 
-| Timeframe | Model | Mean MAE avg pips | Mean corr2 avg OHLC | Mean DA body % | Best fold | Total samples |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| H4 | FLF-LSTM | 10.5792 | 0.9325 | 49.9979 | 21 | 396 |
-| H4 | FLF-BiLSTM | 11.3987 | 0.9160 | 52.2089 | 21 | 396 |
-| H4 | ARIMA | 14.1898 | 0.8798 | 50.2494 | 21 | 396 |
-| D1 | FLF-BiLSTM | 26.2271 | 0.6929 | 51.6563 | 20 | 66 |
-| D1 | FLF-LSTM | 32.3139 | 0.6209 | 51.6563 | 20 | 66 |
-| D1 | ARIMA | 37.6320 | 0.4762 | 40.6895 | 20 | 66 |
+| Timeframe | Model | Mean MAE AVG (pips) | Mean R²_corr HLC | Mean R²_det HLC | Mean DA body % | Best MAE fold | Total samples |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H4 | FLF-LSTM | 10.5792 | 0.9120 | 0.9044 | 49.9979 | 21 | 396 |
+| H4 | FLF-BiLSTM | 11.3987 | 0.8931 | 0.8894 | 52.2089 | 21 | 396 |
+| H4 | ARIMA | 14.1898 | 0.8821 | 0.8760 | 50.2494 | 21 | 396 |
+| D1 | FLF-BiLSTM | 26.2271 | 0.5963 | 0.4501 | 51.6563 | 20 | 66 |
+| D1 | FLF-LSTM | 32.3139 | 0.5531 | 0.3784 | 51.6563 | 20 | 66 |
+| D1 | ARIMA | 37.6320 | 0.4923 | 0.2506 | 40.6895 | 20 | 66 |
 
 ## File Report HTML yang Cocok untuk Tampilan
 
@@ -262,7 +297,13 @@ Gunakan file berikut sebagai sumber data terstruktur:
 | Folder/file | Isi |
 | --- | --- |
 | `bukuThesis/penyusunan_buku_tesis_tvt_v02/01_bahan_tvt_v02` | bahan narasi, workflow, audit sumber, desain grid, laporan split |
-| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab` | draft implementasi/pembahasan hasil TVT v02 dalam `.md` dan `.docx` |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab` | draft bab, DOCX final kerja, PPTX, PDF kerja, lampiran, dan file pendukung progres tesis |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01.md` | sumber teks aktif Bab I |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/bagian_i_implementasi_pembahasan_hasil_tvt_v02_draft_v01_revisi_uraian_mae_atr.docx` | DOCX aktif Bab I implementasi dan hasil |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Lampiran_Bagian_I_Gambar_Ringkasan_Model_TVT_v02_landscape.docx` | lampiran landscape untuk visual ringkasan model, screenshot ARIMA, dan tabel tuning |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Progres1_bab_progress_J__skenario_pengujian_v05_equation_revisi.docx` | Bab J progres, dasar feature engineering, dan skenario S1 |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/4 jadwal sd daftar pustaka.docx` | jadwal sampai daftar pustaka; mulai halaman 95 setelah renumber terbaru |
+| `bukuThesis/penyusunan_buku_tesis_tvt_v02/02_draft_bab/Draft_Present_ProgressTesis1_candra_S2_TIK_LSTM.pptx` | PPT progres tesis; memakai split validasi H4/D1 yang benar dan metrik `R²_corr`, `R²_det`, DA |
 | `bukuThesis/penyusunan_buku_tesis_tvt_v02/03_tabel_gambar/assets_bagian_i_tvt_v02` | aset PNG turunan dari report HTML/PDF |
 | `bukuThesis/penyusunan_buku_tesis_tvt_v02/03_tabel_gambar/assets_bagian_i_tvt_v02/figure_manifest.csv` | mapping figure PNG ke sumber PDF/HTML |
 | `bukuThesis/penyusunan_buku_tesis_tvt_v02/04_lampiran_artefak/pdf_tvt_v02` | hasil konversi PDF dari HTML TVT v02 |
@@ -286,6 +327,10 @@ Gunakan file berikut sebagai sumber data terstruktur:
 - Untuk halaman tuning, gunakan `stage*_summary.csv`, `best_progression.csv`, dan `audit_finalize_report.json`.
 - Untuk audit reproducibility, tampilkan `run_manifest.json`, `selected_schedule.csv`, dan `fold_scope_tvt_v02.json`.
 - Jangan menjadikan folder kandidat tuning (`lstm_tvt_*`, `bilstm_tvt_*`, `lstm_d1_*`, `bilstm_d1_*`) sebagai menu utama kecuali aplikasi memang punya tab "Tuning Detail"; jumlah file di sana paling besar.
+- Label tampilan metrik harus memakai `R²_corr` untuk squared correlation dan `R²_det` untuk coefficient of determination. Jangan menampilkan label lama `Corr` saja.
+- DA atau `Directional Accuracy` ditampilkan sebagai metrik pendukung, bukan sebagai dasar tunggal pemilihan model.
+- Untuk teks validasi model, gunakan split final: H4 `71m train, 1m val, 1m test`; D1 `69m train, 3m val, 1m test`.
+- Untuk tampilan hasil utama, urutan ringkas yang sesuai laporan adalah H4: `FLF-LSTM` sebagai model utama; D1: `FLF-BiLSTM` sebagai model utama.
 
 Jumlah file terkait yang terdeteksi pada root result/split/comparison utama:
 

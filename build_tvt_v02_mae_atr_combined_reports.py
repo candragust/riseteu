@@ -99,13 +99,37 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def squared_corr(y_true, y_pred) -> float:
+def r2_score(y_true, y_pred) -> float:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
-    if len(y_true) == 0 or np.std(y_true) == 0.0 or np.std(y_pred) == 0.0:
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
         return float("nan")
-    r = np.corrcoef(y_true, y_pred)[0, 1]
-    return float(r**2)
+    y_true_centered = y_true - np.mean(y_true)
+    y_pred_centered = y_pred - np.mean(y_pred)
+    denom = float(np.sqrt(np.sum(y_true_centered ** 2) * np.sum(y_pred_centered ** 2)))
+    if denom == 0.0:
+        return float("nan")
+    corr = float(np.sum(y_true_centered * y_pred_centered) / denom)
+    corr = max(min(corr, 1.0), -1.0)
+    return float(corr ** 2)
+
+
+def r2_det_score(y_true, y_pred) -> float:
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
+        return float("nan")
+    ss_res = float(np.sum((y_true - y_pred) ** 2))
+    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if ss_tot == 0.0:
+        return float("nan")
+    return float(1.0 - ss_res / ss_tot)
 
 
 def nanmean(values) -> float:
@@ -165,7 +189,8 @@ def fold_metrics(fold: int, preds_df: pd.DataFrame, test_df: pd.DataFrame) -> di
     mae = compute_mae(preds_df)
     pred_values = preds_df[["pred_open", "pred_high", "pred_low", "pred_close"]].to_numpy(dtype=float)
     true_values = preds_df[["true_open", "true_high", "true_low", "true_close"]].to_numpy(dtype=float)
-    corr2 = [squared_corr(true_values[:, idx], pred_values[:, idx]) for idx in range(4)]
+    r2 = [r2_score(true_values[:, idx], pred_values[:, idx]) for idx in range(4)]
+    r2_det = [r2_det_score(true_values[:, idx], pred_values[:, idx]) for idx in range(4)]
     err_avg = np.abs(
         pred_values - test_df[["open", "high", "low", "close"]].to_numpy(dtype=float)
     ).mean(axis=1) * PIP_FACTOR
@@ -180,12 +205,24 @@ def fold_metrics(fold: int, preds_df: pd.DataFrame, test_df: pd.DataFrame) -> di
         "mae_close_pips": float(mae["mae_close"] * PIP_FACTOR),
         "mae_avg_pips": float(mae["mae_avg"] * PIP_FACTOR),
         "mae_avg_hlc_pips": float((mae["mae_high"] + mae["mae_low"] + mae["mae_close"]) / 3.0 * PIP_FACTOR),
-        "corr2_open": float(corr2[0]),
-        "corr2_high": float(corr2[1]),
-        "corr2_low": float(corr2[2]),
-        "corr2_close": float(corr2[3]),
-        "corr2_avg_ohlc": nanmean(corr2),
-        "corr2_avg_hlc": nanmean(corr2[1:]),
+        "r2_open": float(r2[0]),
+        "r2_high": float(r2[1]),
+        "r2_low": float(r2[2]),
+        "r2_close": float(r2[3]),
+        "r2_avg_ohlc": nanmean(r2),
+        "r2_avg_hlc": nanmean(r2[1:]),
+        "r2_corr_open": float(r2[0]),
+        "r2_corr_high": float(r2[1]),
+        "r2_corr_low": float(r2[2]),
+        "r2_corr_close": float(r2[3]),
+        "r2_corr_avg_ohlc": nanmean(r2),
+        "r2_corr_avg_hlc": nanmean(r2[1:]),
+        "r2_det_open": float(r2_det[0]),
+        "r2_det_high": float(r2_det[1]),
+        "r2_det_low": float(r2_det[2]),
+        "r2_det_close": float(r2_det[3]),
+        "r2_det_avg_ohlc": nanmean(r2_det),
+        "r2_det_avg_hlc": nanmean(r2_det[1:]),
         "da_body_pct": directional_accuracy(preds_df),
         "atr6_mean_pips": float(np.nanmean(atr6)),
         "atr12_mean_pips": float(np.nanmean(atr12)),
@@ -382,6 +419,7 @@ h1, h2, h3 { color: #183a6b; }
     <p><strong>Model:</strong> {html.escape(spec['label'])}</p>
     <p><strong>Config final:</strong> {html.escape(config_text(config))}</p>
     <p><strong>Scope:</strong> {html.escape(timeframe_label)} TVT v02 evaluation last3, fold 19-21 digabung menjadi satu rangkaian full test. Metrik pada tabel adalah rata-rata per fold.</p>
+    <p><strong>R^2:</strong> <code>R^2_corr = corr(y, y_hat)^2</code>; <code>R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2)</code>.</p>
   </div>
   {build_outlier_note_html(spec['label'], analysis_all) if spec['label'] in {'FLF-LSTM', 'FLF-BiLSTM'} else ''}
   {(

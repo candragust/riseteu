@@ -20,7 +20,6 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import quote
 
 
 DEFAULT_OUTPUT_ROOT = (
@@ -327,7 +326,7 @@ def inject_print_assets(html: str, paper: str, orientation: str, margin_mm: floa
 
 
 def file_url(path: Path) -> str:
-    return "file://" + quote(str(path.resolve()))
+    return path.resolve().as_uri()
 
 
 def chrome_command(

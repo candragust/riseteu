@@ -3,6 +3,7 @@ import html
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +47,14 @@ def order_to_text(value) -> str:
     return html.escape(str(value))
 
 
+def order_to_model_text(value) -> str:
+    if value is None:
+        return "-"
+    if isinstance(value, (list, tuple)) and len(value) == 3:
+        return f"ARIMA({value[0]},{value[1]},{value[2]})"
+    return html.escape(str(value))
+
+
 def format_float(value, digits: int = 4) -> str:
     if value is None or (isinstance(value, float) and math.isnan(value)):
         return "-"
@@ -56,13 +65,37 @@ def format_rel(path: Path, base: Path) -> str:
     return html.escape(str(path.relative_to(base)))
 
 
-def squared_corr(y_true, y_pred):
+def r2_score(y_true, y_pred):
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
-    if len(y_true) == 0 or np.std(y_true) == 0.0 or np.std(y_pred) == 0.0:
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
         return float("nan")
-    r = np.corrcoef(y_true, y_pred)[0, 1]
-    return float(r**2)
+    y_true_centered = y_true - np.mean(y_true)
+    y_pred_centered = y_pred - np.mean(y_pred)
+    denom = float(np.sqrt(np.sum(y_true_centered ** 2) * np.sum(y_pred_centered ** 2)))
+    if denom == 0.0:
+        return float("nan")
+    corr = float(np.sum(y_true_centered * y_pred_centered) / denom)
+    corr = max(min(corr, 1.0), -1.0)
+    return float(corr ** 2)
+
+
+def r2_det_score(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true = y_true[mask]
+    y_pred = y_pred[mask]
+    if len(y_true) < 2:
+        return float("nan")
+    ss_res = float(np.sum((y_true - y_pred) ** 2))
+    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    if ss_tot == 0.0:
+        return float("nan")
+    return float(1.0 - ss_res / ss_tot)
 
 
 def nanmean(values) -> float:
@@ -86,7 +119,8 @@ def compute_prediction_metrics(preds_df: pd.DataFrame) -> dict[str, float | int]
     true_values = preds_df[["true_open", "true_high", "true_low", "true_close"]].values
     diffs = np.abs(pred_values - true_values) * PIP_FACTOR
     mae = diffs.mean(axis=0)
-    corr2 = [squared_corr(true_values[:, i], pred_values[:, i]) for i in range(4)]
+    r2 = [r2_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
+    r2_det = [r2_det_score(true_values[:, i], pred_values[:, i]) for i in range(4)]
     true_dir = np.sign(preds_df["true_close"].to_numpy(dtype=float) - preds_df["true_open"].to_numpy(dtype=float))
     pred_dir = np.sign(preds_df["pred_close"].to_numpy(dtype=float) - preds_df["pred_open"].to_numpy(dtype=float))
     return {
@@ -97,12 +131,24 @@ def compute_prediction_metrics(preds_df: pd.DataFrame) -> dict[str, float | int]
         "mae_close_pips": float(mae[3]),
         "mae_avg_pips": float(mae.mean()),
         "mae_avg_hlc_pips": float((mae[1] + mae[2] + mae[3]) / 3.0),
-        "corr2_open": float(corr2[0]),
-        "corr2_high": float(corr2[1]),
-        "corr2_low": float(corr2[2]),
-        "corr2_close": float(corr2[3]),
-        "corr2_avg_ohlc": nanmean(corr2),
-        "corr2_avg_hlc": nanmean(corr2[1:]),
+        "r2_open": float(r2[0]),
+        "r2_high": float(r2[1]),
+        "r2_low": float(r2[2]),
+        "r2_close": float(r2[3]),
+        "r2_avg_ohlc": nanmean(r2),
+        "r2_avg_hlc": nanmean(r2[1:]),
+        "r2_corr_open": float(r2[0]),
+        "r2_corr_high": float(r2[1]),
+        "r2_corr_low": float(r2[2]),
+        "r2_corr_close": float(r2[3]),
+        "r2_corr_avg_ohlc": nanmean(r2),
+        "r2_corr_avg_hlc": nanmean(r2[1:]),
+        "r2_det_open": float(r2_det[0]),
+        "r2_det_high": float(r2_det[1]),
+        "r2_det_low": float(r2_det[2]),
+        "r2_det_close": float(r2_det[3]),
+        "r2_det_avg_ohlc": nanmean(r2_det),
+        "r2_det_avg_hlc": nanmean(r2_det[1:]),
         "da_body_pct": directional_accuracy(
             preds_df["true_open"],
             preds_df["true_close"],
@@ -131,12 +177,18 @@ def build_metric_table(summary: dict, preds_df: pd.DataFrame | None = None) -> s
     if preds_df is not None:
         metrics = compute_prediction_metrics(preds_df)
         rows.extend([
-            ("corr2 Open", format_float(metrics["corr2_open"])),
-            ("corr2 High", format_float(metrics["corr2_high"])),
-            ("corr2 Low", format_float(metrics["corr2_low"])),
-            ("corr2 Close", format_float(metrics["corr2_close"])),
-            ("corr2 Avg OHLC", format_float(metrics["corr2_avg_ohlc"])),
-            ("corr2 Avg HLC", format_float(metrics["corr2_avg_hlc"])),
+            ("R^2_corr Open", format_float(metrics["r2_open"])),
+            ("R^2_corr High", format_float(metrics["r2_high"])),
+            ("R^2_corr Low", format_float(metrics["r2_low"])),
+            ("R^2_corr Close", format_float(metrics["r2_close"])),
+            ("R^2_corr Avg OHLC", format_float(metrics["r2_avg_ohlc"])),
+            ("R^2_corr Avg HLC", format_float(metrics["r2_avg_hlc"])),
+            ("R^2_det Open", format_float(metrics["r2_det_open"])),
+            ("R^2_det High", format_float(metrics["r2_det_high"])),
+            ("R^2_det Low", format_float(metrics["r2_det_low"])),
+            ("R^2_det Close", format_float(metrics["r2_det_close"])),
+            ("R^2_det Avg OHLC", format_float(metrics["r2_det_avg_ohlc"])),
+            ("R^2_det Avg HLC", format_float(metrics["r2_det_avg_hlc"])),
             ("Directional Accuracy body (%)", format_float(metrics["da_body_pct"])),
         ])
     body = "".join(
@@ -553,7 +605,7 @@ def build_run_section(result_dir: Path, summary_path: Path, tail: int) -> str:
         atr_df = load_atr_slice(data_path, preds_df)
         body.extend([
             "<h3>Charts</h3>",
-            "<p class='metric-note'>corr2 = kuadrat korelasi Pearson. Directional Accuracy body = kecocokan tanda close-open antara candle aktual dan prediksi.</p>",
+            "<p class='metric-note'>R^2_corr = corr(y, y_hat)^2. R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2). DA = kecocokan tanda close-open aktual dan prediksi.</p>",
             svg_candle_chart(preds_df, "Candlestick True vs Predicted OHLC"),
             svg_error_atr_chart(preds_df, atr_df),
         ])
@@ -570,13 +622,80 @@ def load_fold_score(summary_path: Path) -> tuple[int | None, float | None]:
     return fold, score
 
 
+def build_order_note(summary_paths: list[Path]) -> str:
+    if not summary_paths:
+        return ""
+
+    target_labels = {
+        "open": "Open",
+        "high": "High",
+        "low": "Low",
+        "close": "Close",
+    }
+    target_orders: dict[str, Counter] = {name: Counter() for name in target_labels}
+    metric_values = []
+    candidate_counts = []
+
+    for summary_path in summary_paths:
+        summary = read_summary(summary_path)
+        for target in target_labels:
+            meta = summary.get("targets", {}).get(target, {})
+            selected = meta.get("selected_order")
+            if isinstance(selected, list):
+                selected = tuple(selected)
+            if selected:
+                target_orders[target][selected] += 1
+            search = meta.get("search") or {}
+            if search.get("selection_metric"):
+                metric_values.append(str(search["selection_metric"]).upper())
+            if search.get("candidate_count"):
+                candidate_counts.append(int(search["candidate_count"]))
+
+    grouped: dict[tuple, list[str]] = {}
+    detail_parts = []
+    total_folds = len(summary_paths)
+    for target, counter in target_orders.items():
+        if not counter:
+            continue
+        order, count = counter.most_common(1)[0]
+        if count == total_folds:
+            grouped.setdefault(order, []).append(target_labels[target])
+        else:
+            detail_parts.append(
+                f"{target_labels[target]}={order_to_model_text(order)} ({count}/{total_folds} fold dominan)"
+            )
+
+    for order, labels in grouped.items():
+        detail_parts.append(f"{'/'.join(labels)}={order_to_model_text(order)}")
+
+    if not detail_parts:
+        return ""
+
+    metric = metric_values[0] if metric_values else "AIC"
+    candidate_text = ""
+    if candidate_counts:
+        candidate_text = (
+            f" Grid kandidat: p=[0,1,2], d=[0,1], q=[0,1,2] "
+            f"({max(candidate_counts)} kandidat per komponen OHLC)."
+        )
+
+    return (
+        "<div class='order-note'>"
+        f"<strong>Orde ARIMA terpilih ({html.escape(metric)}):</strong> "
+        f"{html.escape('; '.join(detail_parts))}."
+        f"{html.escape(candidate_text)}"
+        "</div>"
+    )
+
+
 def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
     sections = []
     globber = result_dir.rglob if recursive else result_dir.glob
     for schedule_path in sorted(globber("rolling_fixed_summary.csv")):
         run_dir = schedule_path.parent
+        summary_paths = sorted(run_dir.glob("fold*_summary.json"))
         fold_rows = []
-        for summary_path in sorted(run_dir.glob("fold*_summary.json")):
+        for summary_path in summary_paths:
             fold, score = load_fold_score(summary_path)
             row = {
                 "fold": fold,
@@ -589,8 +708,10 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
                 row.update(
                     {
                         "mae_avg_hlc_pips": metrics["mae_avg_hlc_pips"],
-                        "corr2_avg_hlc": metrics["corr2_avg_hlc"],
-                        "corr2_avg_ohlc": metrics["corr2_avg_ohlc"],
+                        "r2_avg_hlc": metrics["r2_avg_hlc"],
+                        "r2_avg_ohlc": metrics["r2_avg_ohlc"],
+                        "r2_det_avg_hlc": metrics["r2_det_avg_hlc"],
+                        "r2_det_avg_ohlc": metrics["r2_det_avg_ohlc"],
                         "da_body_pct": metrics["da_body_pct"],
                     }
                 )
@@ -618,8 +739,10 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
             "test_end",
             "mae_avg_pips",
             "mae_avg_hlc_pips",
-            "corr2_avg_hlc",
-            "corr2_avg_ohlc",
+            "r2_avg_hlc",
+            "r2_avg_ohlc",
+            "r2_det_avg_hlc",
+            "r2_det_avg_ohlc",
             "da_body_pct",
         ]
         metric_cols = [col for col in metric_cols if col in merged.columns]
@@ -631,13 +754,18 @@ def build_rolling_sections(result_dir: Path, recursive: bool = False) -> str:
             f"<div class='summary-pill'>Folds: {len(merged)}</div>"
             f"<div class='summary-pill'>Mean MAE Avg: {format_float(merged['mae_avg_pips'].mean())} pips</div>"
             + (
-                f"<div class='summary-pill'>Mean corr2 Avg HLC: {format_float(merged['corr2_avg_hlc'].mean())}</div>"
-                if "corr2_avg_hlc" in merged.columns else ""
+                f"<div class='summary-pill'>Mean R^2_corr Avg HLC: {format_float(merged['r2_avg_hlc'].mean())}</div>"
+                if "r2_avg_hlc" in merged.columns else ""
+            )
+            + (
+                f"<div class='summary-pill'>Mean R^2_det Avg HLC: {format_float(merged['r2_det_avg_hlc'].mean())}</div>"
+                if "r2_det_avg_hlc" in merged.columns else ""
             )
             + (
                 f"<div class='summary-pill'>Mean DA body: {format_float(merged['da_body_pct'].mean(), 2)}%</div>"
                 if "da_body_pct" in merged.columns else ""
             )
+            + build_order_note(summary_paths)
             + f"{svg_bar_chart(score_series, 'MAE Avg per Fold (pips)', color='#0f766e') if score_series else ''}"
             + f"{merged[metric_cols].to_html(index=False, float_format=lambda x: f'{x:.4f}', classes='data-table')}"
             + "</section>"
@@ -699,6 +827,7 @@ section.run { background: #fff; border: 1px solid #dbe4ee; border-radius: 6px; p
 .data-table th, .data-table td { border: 1px solid #dbe4ee; padding: 7px 9px; }
 .data-table th { background: #e2e8f0; }
 .source-box { border: 1px solid #dbe4ee; border-radius: 6px; padding: 12px; background: #f8fafc; }
+.order-note { margin: 2px 0 14px; padding: 10px 12px; border-left: 4px solid #2563eb; background: #f8fafc; color: #334155; line-height: 1.45; }
 .chart-block { margin: 12px 0 18px; }
 .chart-title { font-weight: 600; margin: 0 0 8px; }
 .chart { width: 100%; height: auto; border: 1px solid #dbe4ee; border-radius: 6px; background: #fff; }

@@ -1,4 +1,4 @@
-<html><head><meta charset='UTF-8'><style>body{font-family:Arial, sans-serif; margin:20px;} .note{color:#555; max-width:980px;} table{border-collapse:collapse;} th,td{border:1px solid #ccc; padding:6px 10px; text-align:right;} th{background:#f5f5f5;}</style><title>EUR/USD D1 FLF-BiLSTM Last3 - Validation Report (TVT v02)</title></head><body><h1>EUR/USD D1 FLF-BiLSTM Last3 - Validation Report (TVT v02)</h1><p>Rata-rata MAE avg: <strong>26.23 pips</strong> | Median: <strong>24.03 pips</strong> | Mean corr2 avg HLC: <strong>0.5963</strong> | Mean Directional Accuracy body: <strong>51.66%</strong> | Fold terbaik: <strong>20</strong> (23.12 pips) | Fold terburuk: <strong>19</strong> (31.54 pips)</p><p class='note'>corr2 = kuadrat korelasi Pearson antara aktual dan prediksi. Directional Accuracy body = persentase kecocokan tanda close-open antara candle aktual dan prediksi.</p><p>Tail 30 fold terakhir (21): MAE avg <strong>24.03 pips</strong> | corr2 avg HLC <strong>0.5938</strong> | Directional Accuracy body <strong>50.00%</strong></p><h2>Ringkasan Metrik per Fold</h2><table border="1" class="dataframe">
+<html><head><meta charset='UTF-8'><style>body{font-family:Arial, sans-serif; margin:20px;} .note{color:#555; max-width:980px;} table{border-collapse:collapse;} th,td{border:1px solid #ccc; padding:6px 10px; text-align:right;} th{background:#f5f5f5;}</style><title>EURUSD FLF-BiLSTM D1 - Validation Report (TVT v02)</title></head><body><h1>EURUSD FLF-BiLSTM D1 - Validation Report (TVT v02)</h1><p>Rata-rata MAE avg: <strong>26.23 pips</strong> | Median: <strong>24.03 pips</strong> | Mean R^2_corr avg HLC: <strong>0.5963</strong> | Mean R^2_det avg HLC: <strong>0.4501</strong> | Mean Directional Accuracy body: <strong>51.66%</strong> | Fold MAE terendah: <strong>20</strong> (23.12 pips) | Fold MAE tertinggi: <strong>19</strong> (31.54 pips)</p><p class='note'>R^2_corr = corr(y, y_hat)^2. R^2_det = 1 - sum((y_i - y_hat_i)^2) / sum((y_i - y_bar)^2). DA = kecocokan tanda close-open aktual dan prediksi.</p><p>Tail 30 fold terakhir (21): MAE avg <strong>24.03 pips</strong> | R^2_corr avg HLC <strong>0.5938</strong> | R^2_det avg HLC <strong>0.5244</strong> | Directional Accuracy body <strong>50.00%</strong></p><h2>Ringkasan Metrik per Fold</h2><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>fold</th>
@@ -20,12 +20,18 @@
       <th>mae_high_pips</th>
       <th>mae_low_pips</th>
       <th>mae_close_pips</th>
-      <th>corr2_avg_hlc</th>
-      <th>corr2_avg_ohlc</th>
-      <th>corr2_open</th>
-      <th>corr2_high</th>
-      <th>corr2_low</th>
-      <th>corr2_close</th>
+      <th>r2_avg_hlc</th>
+      <th>r2_avg_ohlc</th>
+      <th>r2_det_avg_hlc</th>
+      <th>r2_det_avg_ohlc</th>
+      <th>r2_open</th>
+      <th>r2_high</th>
+      <th>r2_low</th>
+      <th>r2_close</th>
+      <th>r2_det_open</th>
+      <th>r2_det_high</th>
+      <th>r2_det_low</th>
+      <th>r2_det_close</th>
       <th>da_body_pct</th>
       <th>true_bull</th>
       <th>true_bear</th>
@@ -56,10 +62,16 @@
       <td>50.9207</td>
       <td>0.7983</td>
       <td>0.8462</td>
+      <td>0.7168</td>
+      <td>0.7841</td>
       <td>0.9898</td>
       <td>0.8666</td>
       <td>0.8719</td>
       <td>0.6564</td>
+      <td>0.9859</td>
+      <td>0.7453</td>
+      <td>0.8540</td>
+      <td>0.5512</td>
       <td>47.8261</td>
       <td>11</td>
       <td>12</td>
@@ -88,10 +100,16 @@
       <td>36.6362</td>
       <td>0.3967</td>
       <td>0.5407</td>
+      <td>0.1092</td>
+      <td>0.3231</td>
       <td>0.9726</td>
       <td>0.4428</td>
       <td>0.6373</td>
       <td>0.1100</td>
+      <td>0.9647</td>
+      <td>0.3178</td>
+      <td>0.4585</td>
+      <td>-0.4487</td>
       <td>57.1429</td>
       <td>12</td>
       <td>9</td>
@@ -120,10 +138,16 @@
       <td>38.5945</td>
       <td>0.5938</td>
       <td>0.6919</td>
+      <td>0.5244</td>
+      <td>0.6368</td>
       <td>0.9862</td>
       <td>0.7233</td>
       <td>0.6796</td>
       <td>0.3785</td>
+      <td>0.9741</td>
+      <td>0.6959</td>
+      <td>0.6020</td>
+      <td>0.2752</td>
       <td>50.0000</td>
       <td>11</td>
       <td>11</td>

@@ -1,0 +1,41 @@
+{
+  "profile": "h4",
+  "scenario": "S1",
+  "source_schedule": "D:\\coding3\\riseteu_tvt02\\results\\splits\\tvt_v02\\h4",
+  "total_folds": 21,
+  "tuning_policy": {
+    "description": "Use the 6 complete folds immediately preceding the final evaluation window.",
+    "folds": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "evaluation_policy": {
+    "description": "Use the latest 3 complete folds for final comparative evaluation.",
+    "folds": [
+      19,
+      20,
+      21
+    ]
+  },
+  "overlap": false,
+  "feature_columns": [
+    "RSI_14",
+    "MACD_line",
+    "MACD_signal",
+    "MACD_hist",
+    "range",
+    "body",
+    "signed_body",
+    "upper_shadow",
+    "lower_shadow",
+    "return_1",
+    "log_return",
+    "true_range",
+    "ATR_14"
+  ]
+}
