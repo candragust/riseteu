@@ -1,0 +1,10 @@
+symbol=EURUSD
+account_server=FBS-Real
+chart_mode=BID
+digits=5
+platform_server_time=2026.12.30 05:40:16
+computer_gmt_time=2026.12.30 03:40:16
+observed_server_minus_gmt_seconds=7200
+requested_from=2018.01.01 00:00
+requested_to_inclusive=2025.10.17 00:00
+note=Observed offset is current at export time; it does not establish historical offsets.
